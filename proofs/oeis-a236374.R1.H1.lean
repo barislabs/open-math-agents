@@ -27,8 +27,7 @@ private theorem checked (i : Fin 69) :
   have p383 : Nat.Prime 383 := by norm_num
   have p8191 : Nat.Prime 8191 := by norm_num
   have p131071 : Nat.Prime 131071 := by norm_num
-  fin_cases i <;> refine ⟨by decide, by decide, by decide,
-    by first | exact p7 | exact p383 | exact p8191 | exact p131071⟩
+  fin_cases i <;> exact ⟨by decide, by decide, by decide, by assumption⟩
 
 end OMA.A236374Proof
 
