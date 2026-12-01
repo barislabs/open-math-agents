@@ -1,7 +1,7 @@
 import OMAReductions.R_oeis_a236374_R1
 
 /-!
-Credit: AI agents by Baris Ari (@barislabs)
+Credit: AI agents by Baris Ari
 
 The witness table gives one admissible k for each n from 32 through 100.
 The kernel checks the totient formula and primality at every entry.
@@ -27,8 +27,8 @@ private theorem checked (i : Fin 69) :
   have p383 : Nat.Prime 383 := by norm_num
   have p8191 : Nat.Prime 8191 := by norm_num
   have p131071 : Nat.Prime 131071 := by norm_num
-  fin_cases i <;> refine ⟨by decide, by decide, by decide, ?_⟩
-  all_goals first | exact p7 | exact p383 | exact p8191 | exact p131071
+  fin_cases i <;> refine ⟨by decide, by decide, by decide,
+    by first | exact p7 | exact p383 | exact p8191 | exact p131071⟩
 
 end OMA.A236374Proof
 
@@ -36,6 +36,5 @@ open OMA.A236374Proof in
 /-- The bounded range of Sun's totient and prime conjecture. -/
 theorem OMA.solution : OMA.R_oeis_a236374_R1.H1 := by
   intro n hn hlo
-  let i : Fin 69 := ⟨n - 32, by omega⟩
-  have hi : i.val + 32 = n := by dsimp [i]; omega
-  exact ⟨_, hi ▸ checked i⟩
+  have hi : n - 32 + 32 = n := Nat.sub_add_cancel (by omega)
+  exact ⟨_, hi ▸ checked ⟨n - 32, by omega⟩⟩
