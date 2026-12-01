@@ -64,7 +64,7 @@ private def exceptions : List ℕ :=
 
 set_option maxRecDepth 8192 in
 /-- The list contains 174 distinct positive positions through 375565 and includes the endpoint. -/
-private lemma exceptions_data : exceptions.Nodup ∧ exceptions.length = 174 ∧
+private lemma exceptions_data : exceptions.toFinset.card = 174 ∧
     375565 ∈ exceptions ∧ ∀ n ∈ exceptions, 0 < n ∧ n ≤ 375565 := by
   decide +kernel
 
@@ -96,9 +96,8 @@ theorem OMA.solution : OMA.R_oeis_a275169_R1.H1 := by
     constructor
     · exact fun ⟨_, hn, hrep⟩ => (missing_iff n hn).mpr hrep
     · intro h
-      obtain ⟨hp, hn⟩ := exceptions_data.2.2.2 n h
+      obtain ⟨hp, hn⟩ := exceptions_data.2.2 n h
       exact ⟨hp, hn, (missing_iff n hn).mp h⟩
   constructor
-  · rw [heq, Set.ncard_coe_finset, List.toFinset_card_of_nodup exceptions_data.1]
-    exact exceptions_data.2.1
-  · exact (missing_iff 375565 le_rfl).mp exceptions_data.2.2.1
+  · simpa only [heq, Set.ncard_coe_finset] using exceptions_data.1
+  · exact (missing_iff 375565 le_rfl).mp exceptions_data.2.1
