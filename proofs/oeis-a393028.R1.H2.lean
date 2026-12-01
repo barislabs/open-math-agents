@@ -31,17 +31,6 @@ private def Sound (m : Masks) (P : Family) : Prop :=
   (∀ n, m.1.testBit n = true → ∃ l, P n l) ∧
   (∀ n, m.2.testBit n = true → ∃ u v, u ≠ v ∧ P n u ∧ P n v)
 
-/-- Adding representations to the family preserves soundness. -/
-private theorem widen {m : Masks} {P Q : Family} (h : Sound m P)
-    (hle : ∀ n l, P n l → Q n l) : Sound m Q := by
-  constructor
-  · intro n hn
-    obtain ⟨l, hl⟩ := h.1 n hn
-    exact ⟨l, hle n l hl⟩
-  · intro n hn
-    obtain ⟨u, v, hnuv, hu, hv⟩ := h.2 n hn
-    exact ⟨u, v, hnuv, hle n u hu, hle n v hv⟩
-
 /-- Two witnesses from disjoint families are necessarily distinct. -/
 private theorem combine_sound {a b : Masks} {P Q : Family}
     (ha : Sound a P) (hb : Sound b Q) (hd : ∀ n l, P n l → Q n l → False) :
@@ -88,6 +77,11 @@ private theorem transform {a : Masks} {P Q : Family} (ha : Sound a P)
   · intro n hn
     obtain ⟨u, v, he, hu, hv⟩ := ha.2 n hn
     exact ⟨f u, f v, fun hh => he (hf hh), h n u hu, h n v hv⟩
+
+/-- Adding representations to the family preserves soundness. -/
+private theorem widen {m : Masks} {P Q : Family} (h : Sound m P)
+    (hle : ∀ n l, P n l → Q n l) : Sound m Q :=
+  transform h id Function.injective_id hle
 
 /-- Folding over distinct tags preserves the witnesses recorded by the masks. -/
 private theorem fold_sound (indices : List ℕ) (hd : indices.Nodup)
