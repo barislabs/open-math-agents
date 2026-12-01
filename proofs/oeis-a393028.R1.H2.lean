@@ -69,16 +69,12 @@ private theorem combine_sound {a b : Masks} {P Q : Family}
 /-- Shifting a mask adds the specified amount to each recorded sum. -/
 private theorem shift_sound {a : Masks} {P : Family} (ha : Sound a P) (d : ℕ) :
     Sound (shifted a d) (fun n l => d ≤ n ∧ P (n - d) l) := by
-  constructor
-  · intro n hn
+  constructor <;> intro n hn <;>
     simp only [shifted, Nat.testBit_land, Nat.testBit_shiftLeft,
       Bool.and_eq_true, decide_eq_true_eq] at hn
-    obtain ⟨u, hu⟩ := ha.1 (n - d) hn.1.2
+  · obtain ⟨u, hu⟩ := ha.1 (n - d) hn.1.2
     exact ⟨u, hn.1.1, hu⟩
-  · intro n hn
-    simp only [shifted, Nat.testBit_land, Nat.testBit_shiftLeft,
-      Bool.and_eq_true, decide_eq_true_eq] at hn
-    obtain ⟨u, v, he, hu, hv⟩ := ha.2 (n - d) hn.1.2
+  · obtain ⟨u, v, he, hu, hv⟩ := ha.2 (n - d) hn.1.2
     exact ⟨u, v, he, ⟨hn.1.1, hu⟩, hn.1.1, hv⟩
 
 /-- An injective transformation preserves distinct witnesses. -/
@@ -260,7 +256,7 @@ open OMA.A393028Prefix in
 theorem OMA.solution : OMA.R_oeis_a393028_R1.H2 := by
   intro n hlo hhi
   have hpos : n - 737001 < 29263000 := by omega
-  have index : 737001 + (n - 737001) = n := by omega
+  have index := Nat.add_sub_of_le hlo
   have bit := congrArg (fun m : ℕ => m.testBit (n - 737001)) coverage
   simp only [Nat.testBit_land, Nat.testBit_shiftRight, testBit_lowBits,
     decide_eq_true hpos, Bool.and_true, index] at bit
