@@ -1,0 +1,34 @@
+{
+  "credit": "AI agents by Baris Ari",
+  "upstreamCommit": "8617021ee84046c7f289ef7988c63d79fa8ad649",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "leanVersion": "4.33.1",
+  "checks": [
+    {
+      "problem": "oeis-a393028.R1.H1",
+      "file": "proofs/oeis-a393028.R1.H1.lean",
+      "sha256": "dcd8d9cb059b3f86f8b0c308150e46de642b831b53458da983ce33ac17c5eb50",
+      "theorem": "OMA.R_oeis_a393028_R1.H1",
+      "verdict": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "review": "The inclusive interval 1544 through 739601 is covered by consecutive square-prefix masks or the separately certified explicit pairs. Simplified singleton membership, exponent inequalities and two computations of an appended weight."
+    },
+    {
+      "problem": "oeis-a393028.R1.H2",
+      "file": "proofs/oeis-a393028.R1.H2.lean",
+      "sha256": "a92acf7e4a802697d16601398cce14959a92e5da337233b1bb34df03df19966c",
+      "theorem": "OMA.R_oeis_a393028_R1.H2",
+      "verdict": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "review": "Two distinct admissible lists are certified for each input from 737001 through 30000000, with base at most 50 and exponent at least 3 in both. Widening is now the injective identity case of the general transformation; removed six lines of duplicate witness transport."
+    }
+  ]
+}
