@@ -144,17 +144,15 @@ private theorem choose_exp_sum (k : ℕ) :
   let r := Real.exp (-1)
   have hr : ‖r‖ < 1 := by
     rw [Real.norm_of_nonneg (Real.exp_pos _).le, Real.exp_lt_one_iff]; norm_num
-  have hh := (hasSum_choose_mul_geometric_of_norm_lt_one k hr).mul_right (r ^ (k + 1))
   have hs : HasSum (fun t : ℕ => (((t + k).choose k : ℝ) * r ^ t) * r ^ (k + 1))
       (1 / (Real.exp 1 - 1) ^ (k + 1)) := by
-    have heq : 1 / (1 - r) ^ (k + 1) * r ^ (k + 1) = 1 / (Real.exp 1 - 1) ^ (k + 1) := by
-      have hratio : Real.exp 1 - 1 = (1 - r) / r := by
-        dsimp [r]
-        rw [Real.exp_neg]
-        field_simp
-      rw [hratio, div_pow, one_div_div, div_mul_eq_mul_div, one_mul]
-    rw [← heq]
-    exact hh
+    have hratio : Real.exp 1 - 1 = (1 - r) / r := by
+      dsimp [r]
+      rw [Real.exp_neg]
+      field_simp
+    rw [hratio, div_pow, one_div_div]
+    simpa only [div_mul_eq_mul_div, one_mul] using
+      (hasSum_choose_mul_geometric_of_norm_lt_one k hr).mul_right (r ^ (k + 1))
   have hs' : HasSum (fun t : ℕ => ((t + k).choose k : ℝ) * Real.exp (-(((t + k : ℕ) : ℝ)+1)))
       (1 / (Real.exp 1 - 1) ^ (k + 1)) := by
     refine hs.congr_fun fun t => ?_
