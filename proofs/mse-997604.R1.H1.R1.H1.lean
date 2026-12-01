@@ -11,7 +11,7 @@ Both factors are nonnegative and increasing on the ray starting at two.
 theorem OMA.solution : OMA.R_mse_997604_R1_H1_R1.H1 := by
   intro a b ha hab
   let g (x : ℝ) := 1 / 4 - (160 * Real.log x)⁻¹
-  have ha' : 0 < a := by linarith
+  have ha' : 0 < a := zero_lt_two.trans_le ha
   have hlog : 1 / 2 < Real.log a :=
     (by linarith [Real.log_two_gt_d9] : 1 / 2 < Real.log 2).trans_le
       (Real.log_le_log (by norm_num) ha)
