@@ -89,54 +89,41 @@ private lemma table_sound (b e n : ℕ) (he : e < 10) (h : ((table b)[e]!).testB
 private def squares : ℕ :=
   unionBits (List.range' 16 845) fun z => ((table 14)[3]!) <<< z^2
 
-/-- Every set position has a nonempty admissible list with all bases at least two. -/
+/-- Every set position has an admissible list with bases greater than one. -/
 private lemma squares_sound {n : ℕ} (h : squares.testBit n = true) :
-    ∃ l : List (ℕ × ℕ), l ≠ [] ∧ (∀ p ∈ l, 2 ≤ p.1 ∧ 2 ≤ p.2) ∧
-      l.Pairwise (fun p q => p.1 < q.1 ∧ q.2 < p.2) ∧ weight l = n := by
+    ∃ l : List (ℕ × ℕ), IsRep n l ∧ ∀ p ∈ l, 1 < p.1 := by
   obtain ⟨z, hz, h⟩ := (unionBits_spec _ _ _).mp h
   have hz' := (List.mem_range'_1.mp hz).1
   rw [Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨l, hp, hw⟩ := table_sound 14 3 (n - z^2) (by decide) h.2
   have hlist := append_prefix (e := 2) (j := 2) hp hz' (by omega) le_rfl
-  refine ⟨l ++ [(z, 2)], by simp, fun p hp' => ?_, hlist.2, ?_⟩
-  · exact ⟨(hlist.1 p hp').1, (hlist.1 p hp').2.2⟩
+  have base_gt_one (p : ℕ × ℕ) (hp' : p ∈ l ++ [(z, 2)]) : 1 < p.1 :=
+    (hlist.1 p hp').1
+  refine ⟨l ++ [(z, 2)], ⟨by simp, ?_, hlist.2, ?_, ?_⟩, base_gt_one⟩
+  · intro p hp'
+    exact ⟨(base_gt_one p hp').le, (hlist.1 p hp').2.2⟩
   · simp only [weight, List.map_append, List.map_singleton, List.sum_append,
       List.sum_singleton] at hw ⊢
     omega
+  · cases l with
+    | nil => simp [show z ≠ 1 by omega]
+    | cons p tail =>
+      have hb := base_gt_one p (by simp)
+      simp [ne_of_gt hb]
 
-/-- Two consecutive represented positions yield different admissible lists for the larger. -/
+/-- Consecutive represented positions yield distinct lists by adjoining base one. -/
 private lemma two_from_bits {n : ℕ} (hn : 0 < n)
     (h₁ : squares.testBit n = true) (h₂ : squares.testBit (n - 1) = true) : InSeq n := by
-  obtain ⟨l, hl, ha, hp, hw⟩ := squares_sound h₁
-  obtain ⟨m, hm, hb, hq, hv⟩ := squares_sound h₂
-  cases m with
-  | nil => exact (hm rfl).elim
+  obtain ⟨l, hl, hbase⟩ := squares_sound h₁
+  obtain ⟨m, hm, hm_base⟩ := squares_sound h₂
+  obtain ⟨m', hhead, hrep⟩ := OMA.R_oeis_a393028_R1.add_one hm hm_base
+  refine ⟨l, m', ?_, hl, by simpa only [Nat.sub_add_cancel hn] using hrep⟩
+  rintro rfl
+  cases l with
+  | nil => simp at hhead
   | cons p tail =>
-    let m' := (1, p.2 + 1) :: p :: tail
-    refine ⟨l, m', ?_, ⟨hl, ?_, hp, hw, ?_⟩, ?_⟩
-    · intro eq
-      have hl' : (1, p.2 + 1) ∈ l := by rw [eq]; simp [m']
-      exact (by decide : ¬ 2 ≤ 1) (ha _ hl').1
-    · exact fun q hq => ⟨by have := (ha q hq).1; omega, (ha q hq).2⟩
-    · cases l with
-      | nil => exact (hl rfl).elim
-      | cons q rest =>
-        have hq := (ha q (by simp)).1
-        simp [show q.1 ≠ 1 by omega]
-    · refine ⟨by simp [m'], ?_, List.pairwise_cons.mpr ⟨?_, hq⟩, ?_, by simp [m']⟩
-      · intro q hmem
-        rcases List.mem_cons.mp hmem with rfl | hmem
-        · exact ⟨le_rfl, by have := (hb p (by simp)).2; omega⟩
-        · exact ⟨by have := (hb q hmem).1; omega, (hb q hmem).2⟩
-      · intro q hmem
-        refine ⟨by have := (hb q hmem).1; omega, ?_⟩
-        rcases List.mem_cons.mp hmem with rfl | hmem
-        · omega
-        · have := ((List.pairwise_cons.mp hq).1 q hmem).2
-          omega
-      · change weight m' = n
-        simp only [m', weight, List.map_cons, List.sum_cons, one_pow] at hv ⊢
-        omega
+    simp only [List.head?_cons, Option.map_some, Option.some.injEq] at hhead
+    exact (ne_of_gt (hbase p (by simp))) hhead
 
 /-- Explicit pairs of representations for the positions outside the two-bit coverage. -/
 private def fallback : List (ℕ × List (ℕ × ℕ) × List (ℕ × ℕ)) :=
