@@ -14,10 +14,14 @@ AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 AUDITS = {
     'MixedSemantics.lean': ('OMA.MixedCupCapCertificate.premise_sound',
                             'OMA.MixedCupCapCertificate.replay_sound'),
+    'ExtremesBranch.lean': ('OMA.CupCapCertificate.anchored',),
 }
 
 
-def verify(source, project, lean_bin):
+def verify(args):
+    source = args.source.resolve(strict=True)
+    project = args.formal_conjectures.resolve(strict=True)
+    lean_bin = args.lean_bin.resolve(strict=True)
     for relative, pin in PINS:
         repository = project / relative
         sha = subprocess.check_output(['git', '-C', repository, 'rev-parse', 'HEAD'], text=True)
@@ -33,10 +37,17 @@ def verify(source, project, lean_bin):
     env.pop('LEAN_PATH', None)
     data = source.read_bytes()
     print(f'{source.name} SHA-256 {hashlib.sha256(data).hexdigest()}', flush=True)
-    result = subprocess.run([lake, 'env', lean, f'--root={source.parent}', source], cwd=project,
-                            env=env, capture_output=True, check=True, encoding='utf-8')
+    guarded = source
+    if source.name == 'ExtremesBranch.lean':
+        build = args.build.resolve()
+        build.mkdir(parents=True, exist_ok=True)
+        guarded = build / 'AuditedExtremes.lean'
+        guarded.write_bytes(data + b'\n#print axioms OMA.CupCapCertificate.anchored\n')
+    command = [lake, 'env', lean, '-j', '2', '-s', '32768', f'--root={guarded.parent}', guarded]
+    result = subprocess.run(command, cwd=project, env=env, capture_output=True, encoding='utf-8')
     print(result.stdout, end='')
     print(result.stderr, end='')
+    result.check_returncode()
     for theorem in AUDITS[source.name]:
         pattern = r"'" + re.escape(theorem) + r"' depends on axioms: \[(.*?)\]"
         report = re.search(pattern, result.stdout, re.S)
@@ -53,6 +64,5 @@ if __name__ == '__main__':
     parser.add_argument('--formal-conjectures', required=True, type=Path)
     parser.add_argument('--lean-bin', required=True, type=Path)
     parser.add_argument('--source', type=Path, default=folder / 'MixedSemantics.lean')
-    args = parser.parse_args()
-    verify(args.source.resolve(strict=True), args.formal_conjectures.resolve(strict=True),
-           args.lean_bin.resolve(strict=True))
+    parser.add_argument('--build', type=Path, default=folder / '.verify-extremes')
+    verify(parser.parse_args())
