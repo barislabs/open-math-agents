@@ -104,9 +104,28 @@ theorem Realises.unique {V : Type} {a : V → Bool} {v : Vars Γ Λ σ w V}
     {r t : Row Γ Λ σ w} (hr : Realises a v r) (ht : Realises a v t) : r = t :=
   row_ext fun s => (hr s _).mp ((ht s _).mpr rfl)
 
-private def oneHot [DecidableEq X] (xs : List X) (v : X → V) : Clauses V :=
+/-- One positive clause followed by negative pairs in nested list order. -/
+def oneHot [DecidableEq X] (xs : List X) (v : X → V) : Clauses V :=
   (xs.map fun x => (v x, true)) :: xs.flatMap fun x =>
     xs.flatMap fun y => if x = y then [] else [[(v x, false), (v y, false)]]
+
+/-- Mapping the value list by a function injective there preserves the ordered pair filter. -/
+theorem oneHot_map {Y : Type} [DecidableEq X] [DecidableEq Y] (xs : List X) (f : X → Y)
+    (v : Y → V) (hf : Set.InjOn f {x | x ∈ xs}) :
+    oneHot (xs.map f) v = oneHot xs (v ∘ f) := by
+  simp only [oneHot, List.map_map, List.flatMap_map, Function.comp_def]
+  congr 1
+  refine List.flatMap_congr fun x hx => List.flatMap_congr fun y hy => ?_
+  simp only [show f x = f y ↔ x = y from ⟨hf hx hy, congrArg f⟩]
+
+/-- Numbering the literals of a block applies the index to its variable family. -/
+theorem number_oneHot [DecidableEq X] (xs : List X) (v : X → V) (idx : V → ℕ) :
+    number idx (oneHot xs v) = number id (oneHot xs (idx ∘ v)) := by
+  simp only [oneHot, number, List.map_cons, List.map_map, List.map_flatMap,
+    Function.comp_def, id_eq]
+  congr 1
+  refine List.flatMap_congr fun x _ => List.flatMap_congr fun y _ => ?_
+  split <;> rfl
 
 /-- The one-hot block selects exactly one of the listed values. -/
 private theorem holds_oneHot [DecidableEq X] (xs : List X) (v : X → V) (a : V → Bool)
@@ -695,7 +714,7 @@ theorem observationDepth_le (program : Λ → TM2.Stmt Γ Λ σ) (q : Λ) :
   exact bound _ _ (List.mem_map.mpr ⟨some q, A.mem_labels _, rfl⟩)
 
 /-- One positive clause and at most a quadratic number of pairs enforce one-hotness. -/
-private theorem oneHot_size [DecidableEq X] (xs : List X) (v : X → V) :
+theorem oneHot_size [DecidableEq X] (xs : List X) (v : X → V) :
     SizeBound (oneHot xs v) (1 + xs.length * xs.length) (max xs.length 2) := by
   have pairs : SizeBound (xs.flatMap fun x =>
       xs.flatMap fun y => if x = y then [] else [[(v x, false), (v y, false)]])
@@ -717,8 +736,8 @@ section
 variable [DecidableEq K] [DecidableEq Λ] [DecidableEq σ] [∀ k, DecidableEq (Γ k)]
 
 omit [DecidableEq K] [DecidableEq Λ] [DecidableEq σ] [∀ k, DecidableEq (Γ k)] in
-/-- Every coordinate has at most the common alphabet cap of possible values. -/
-private theorem values_length_le (s : Slot K w) : (A.values s).length ≤ A.cap := by
+/-- Each slot's list fits in the static register bank for the alphabet. -/
+theorem values_length_le (s : Slot K w) : (A.values s).length ≤ A.cap := by
   cases s
   · exact A.labels_le
   · exact A.states_le

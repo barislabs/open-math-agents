@@ -56,3 +56,19 @@ The selected files passed the pinned Lean 4.33.1 and Mathlib package build and
 standalone audit with warnings treated as errors. The audit covered **11,124
 declarations in 48 modules** and permitted only `propext`, `Classical.choice` and
 `Quot.sound`. [Audited modules](Audit.lean)
+
+## Multistack row-clause writer addendum
+
+The writer uses the original `rowClauses` one-hot block to generate its finite
+control over register names. The shared-numbering bridge checks the exact
+slot order, value order, literal polarities and both orientations of unequal
+pairs. The clock includes the input markers, register cleanup, output reversal
+and the final transition to Mathlib's `haltList`. Lean smoke checks covered
+ID zero, mixed arities, the nested order on three values and a cap of zero.
+
+GPT-6.2 Sol xhigh preserved the first verified implementation and bridge.
+GPT-6.2 Astra xhigh independently checked the statements and shortened the
+clause composition, scanner accounting and output bound. The selected proofs
+are 37 lines shorter, with the original machine interface and bridge intact.
+The integrated Lean 4.33.1 build and standalone declaration audit check
+both writer modules in [Audit.lean](Audit.lean).

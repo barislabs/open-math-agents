@@ -28,6 +28,7 @@ import PairVerifier
 import ParameterMachine
 import RawThreeSat
 import RestrictProgram
+import RowClauseMachine
 import RowTransducer
 import Scanner
 import SharedPinNumbering
@@ -44,6 +45,7 @@ import UnaryBlocks
 import UpstreamBridge
 import UpstreamR1
 import VerifierCnf
+import VerifierRowClauses
 import VerifierSharedPins
 import WitnessNormalForm
 import WriterMachine

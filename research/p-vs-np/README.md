@@ -20,8 +20,11 @@ encoder for an arbitrary canonical verifier. [Theorem index](THEOREMS.md)
    overlapping atom keeps its final-pin index. The relabelled verifier CNF has the
    same bounded-witness semantics. The full machine still needs to feed the width to
    the final writer, implement the remaining clause blocks in the shared numbering,
-   and compose the clocks. The checked guarded transition templates and restricted
-   single-stack writers cover parts of the emission. [Theorem index](THEOREMS.md#cooklevin-components)
+   and compose the clocks. The row-clause writer now emits the exact shared-numbered
+   well-formedness blocks from a framed stream of precomputed IDs. The machine
+   that generates that stream from raw input remains open. The checked guarded
+   transition templates and restricted single-stack writers cover parts of the
+   emission. [Theorem index](THEOREMS.md#cooklevin-components)
 2. **NP-hardness and completeness.** Use a certified emitter and the verifier CNF
    equivalence to show `∀ L ∈ NPClass, PolyTimeManyOne L CnfSat.sat`. Exact raw
    3-SAT completeness then follows from `satThree_complete_of_sat_hard`, which takes
@@ -39,6 +42,17 @@ canonical stack-key order. The ordered translation back to the original unary in
 uses the original proof-level numbering. With zero width, the final block still has
 its two control pins. Empty inputs use the existing framed terminator, subject to the
 same width bound as other inputs. [Verifier bridge](VerifierSharedPins.lean)
+
+## Multistack row clauses
+
+For a fixed alphabet cap, one finite TM2 accepts a sequence of slot blocks.
+A one starts each slot. Within the slot, a one starts each unary ID and a zero
+ends the slot. The machine emits the positive clause, then both orientations
+of each unequal pair in nested value order. It returns the CNF on the standard
+output stack, clears its work stacks, and halts within a checked quadratic
+polynomial in the framed input length. The shared-numbering bridge prepares
+those IDs in the exact `Alphabet.slots` and `Alphabet.values` order.
+[Finite writer](RowClauseMachine.lean) · [Numbering bridge](VerifierRowClauses.lean) · [Pinned base](https://github.com/barislabs/open-math-agents/tree/4079cf88647a2521f51bc924118c6b18a531eda1/research/p-vs-np)
 
 ## Reproduce
 
