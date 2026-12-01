@@ -38,16 +38,14 @@ private lemma append_prefix {b a e j : ℕ} {l : List (ℕ × ℕ)}
     Prefix (a + 1) e (l ++ [(a, j)]) := by
   refine ⟨?_, List.pairwise_append.mpr ⟨hl.2, by simp, ?_⟩⟩
   · intro p hp
-    rcases List.mem_append.mp hp with hp | hp
+    simp only [List.mem_append, List.mem_singleton] at hp
+    rcases hp with hp | rfl
     · obtain ⟨h₁, h₂, h₃⟩ := hl.1 p hp
       exact ⟨h₁, by omega, by omega⟩
-    · simp only [List.mem_singleton] at hp
-      subst p
-      exact ⟨ha, by omega, he⟩
+    · exact ⟨ha, by omega, he⟩
   · intro p hp q hq
-    simp only [List.mem_singleton] at hq
-    subst q
-    exact ⟨((hl.1 p hp).2.1).trans_le hba, by have := (hl.1 p hp).2.2; omega⟩
+    obtain rfl := List.mem_singleton.mp hq
+    exact ⟨((hl.1 p hp).2.1).trans_le hba, (hl.1 p hp).2.2⟩
 
 /-- Extend one table entry using the next base and an exponent from e through 8. -/
 private def extend (old : Array ℕ) (a e : ℕ) : ℕ :=
@@ -80,8 +78,7 @@ private lemma table_sound (b e n : ℕ) (he : e < 10) (h : ((table b)[e]!).testB
       · rw [if_pos hv, Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq] at h
         obtain ⟨l, hp, hw⟩ := ih (j + 1) (n - (b + 2)^j) (by omega) h.2
         refine ⟨l ++ [(b + 2, j)], append_prefix hp le_rfl (by omega) hej, ?_⟩
-        simp only [weight, List.map_append, List.map_singleton, List.sum_append,
-          List.sum_singleton] at hw ⊢
+        simp [weight] at hw ⊢
         omega
       · simp [hv] at h
 
@@ -102,8 +99,7 @@ private lemma squares_sound {n : ℕ} (h : squares.testBit n = true) :
   refine ⟨l ++ [(z, 2)], ⟨by simp, ?_, hlist.2, ?_, ?_⟩, base_gt_one⟩
   · intro p hp'
     exact ⟨(base_gt_one p hp').le, (hlist.1 p hp').2.2⟩
-  · simp only [weight, List.map_append, List.map_singleton, List.sum_append,
-      List.sum_singleton] at hw ⊢
+  · simp [weight] at hw ⊢
     omega
   · cases l with
     | nil => simp [show z ≠ 1 by omega]
@@ -247,7 +243,7 @@ theorem OMA.solution : OMA.R_oeis_a393028_R1.H1 := by
     Bool.xor_false, Bool.and_eq_true, Bool.or_eq_true] at h
   rcases h with ⟨hb₁, hb₂⟩ | hf
   · rw [Nat.testBit_shiftLeft, decide_eq_true hn, Bool.true_and] at hb₂
-    exact two_from_bits (by omega) hb₁ hb₂
+    exact two_from_bits hn hb₁ hb₂
   · obtain ⟨r, hr, hx⟩ := (unionBits_spec _ _ _).mp hf
     rw [Nat.testBit_two_pow, decide_eq_true_eq] at hx
     exact hx ▸ ⟨r.2.1, r.2.2, fallback_valid r hr⟩
