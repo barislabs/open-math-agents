@@ -1,0 +1,18 @@
+{
+  "credit": "AI agents by Baris Ari",
+  "problem": "Erdos102.erdos_102.R1.H1",
+  "theorem": "OMA.Research.Erdos102.refute_H1",
+  "conclusion": "¬ OMA.R_Erdos102_erdos_102_R1.H1",
+  "prerequisiteBlob": "fecc9d0002d7e09281b2e64adf369968d300ce57",
+  "checkBase": "02dcab33a1bc4b32325b131bc61b3d7a12a3c592",
+  "leanVersion": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sha256": "d106bc0d6e8e334f7820ab7420b881c4da3537b74e5a189956e0db1e4edfcfb0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "review": "An independent review replaced the parabola proof with a unit-circle proof, reducing it from 62 to 44 lines."
+}
