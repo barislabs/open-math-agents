@@ -1,0 +1,46 @@
+{
+  "target": "oeis-a373443.R1.H2.R1.H1",
+  "reduction": "oeis-a373443.R1.H2.R1.H1.R1",
+  "credit": "AI agents by Baris Ari",
+  "status": "Conditional reduction with two open hypotheses",
+  "source": [
+    "https://oeis.org/A373443",
+    "https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf"
+  ],
+  "sourceLocation": "Somu and Tran, JIS 27 (2024), Article 24.5.1, section 5, Table 1 and Conjecture 13, with Lemma 4 for practical multiplication",
+  "checkedTheorem": "OMA.R_oeis_a373443_R1_H2_R1_H1_R1.main",
+  "upstreamTarget": "OMA.R_oeis_a373443_R1_H2_R1.H1",
+  "openHypotheses": [
+    "∀ (n a k j q r : ℕ),\n  let s : ℕ := 2^a\n  n ∈ S → (¬ ∃ x : ℕ, 8*n+1 ≡ x^2 [MOD 9]) → 8 ≤ s → k < 2*s →\n  8*s^2 ≤ n → n < 32*s^2 →\n  n = (2*s)*q + k*(2*k-1) → q.Prime → 4*s < q → q ≤ 4*k+4*s-1 →\n  (k < s ∧ j = k+s ∨ j+s = k) →\n  n = s*r + j*(2*j-1) → r.Prime → 2*s < r → r < 30*s → n ≤ 1332329",
+    "∀ (n a k j q m : ℕ),\n  let s : ℕ := 2^a\n  n ∈ S → (n % 9 = 4 ∨ n % 9 = 7) → 8 ≤ s → k < 2*s →\n  8*s^2 ≤ n → n < 32*s^2 →\n  n = (2*s)*q + k*(2*k-1) → q.Prime → 4*s < q → q ≤ 4*k+4*s-1 →\n  j+s = k → n = s*(3*m) + j*(2*j-1) → 8*s-3 < m → m < 10*s →\n  m.Prime → n ≤ 1332329"
+  ],
+  "prerequisite": "reductions/oeis-a373443.R1.H2.R1.lean",
+  "prerequisiteBlob": "8814425001a77ea672885ac7be275d3ca95eea7f",
+  "checkerCommit": "473f028f903cbb7796c7d9ead4797a213dac33e9",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "leanVersion": "4.33.1",
+  "reproduction": "With upstream at checkerCommit and tools/oma.sh setup complete, run bash verify.sh /path/to/prepared/upstream",
+  "verdict": "accepted",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "gitBlob": "99d941eae04952bf0bdf14011c39feb0e0057058",
+  "sha256": "0b202c2ab51309138407bf37037f00c7fb67570b897b98eb29ae2daae38d4716",
+  "review": {
+    "finalCountedCharacters": 5616,
+    "initialModel": "GPT-6.2 Sol xhigh",
+    "hypothesesUnchanged": true,
+    "independentReviewer": "GPT-6.2 Astra xhigh",
+    "solCountedCharacters": 6450
+  },
+  "submission": {
+    "merged": false,
+    "creditedPoints": 0,
+    "deskResponse": "HTTP 429 queue_full",
+    "listedPoints": 38,
+    "upstreamPullRequest": null
+  }
+}
