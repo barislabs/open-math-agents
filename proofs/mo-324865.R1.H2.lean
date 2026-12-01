@@ -118,12 +118,7 @@ theorem OMA.solution : OMA.R_mo_324865_R1.H2 := by
     norm_num only [Nat.cast_ofNat]
     rw [lt_div_iff₀ hsin, one_mul]
     exact Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [Real.pi_pos]) hp (by linarith)
-  let F := fun i : ℕ => ‖∑ j ∈ range (i + 1), w ^ j‖
-  have hmem : 1 ∈ range n := mem_range.mpr (by omega)
-  have hle : F 1 ≤ ∏ i ∈ range n, F i := by
-    rw [← prod_erase_mul _ _ hmem]
-    exact le_mul_of_one_le_left (norm_nonneg _)
-      (one_le_prod fun i hi => hfactor i (mem_of_mem_erase hi))
-  change F 1 ≤ ∏ i ∈ range n, ‖∑ j ∈ range (i + 1), w ^ j‖ at hle
-  rw [← Complex.norm_prod, hwbad, norm_neg, norm_one] at hle
-  exact (not_lt_of_ge hle) h2
+  have hprod : (∏ _ ∈ range n, (1 : ℝ)) < ∏ i ∈ range n, ‖∑ j ∈ range (i + 1), w ^ j‖ :=
+    prod_lt_prod (fun _ _ => zero_lt_one) hfactor ⟨1, mem_range.mpr (by omega), h2⟩
+  rw [prod_const_one, ← Complex.norm_prod, hwbad, norm_neg, norm_one] at hprod
+  exact (lt_irrefl _ hprod)
