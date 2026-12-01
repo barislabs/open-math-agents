@@ -41,3 +41,27 @@ final stack cells under the stated numbering. A width of zero produces two contr
 The integrated Lean 4.33.1 build and a separate run of `Audit.lean` both passed on the
 selected files. The expanded audit checked **10,997 declarations in 46 modules** and
 found only the three axioms listed above. [Audited modules](Audit.lean)
+
+## Raw-input final-row composition
+
+The composition extends pinned package commit
+`6f9d7d1c9f8c1a700c27adc260a6389281a95449`. GPT-6.2 Sol xhigh developed the parser
+and composed it with the existing parameter transducer and final-pin writer.
+The first passing source was preserved. The polished proof exposes the exact Boolean
+input and output directly in Mathlib's `TM2OutputsInTime` interface.
+
+GPT-6.2 Astra xhigh independently checked the framing, final-row index, clause order,
+and the composition theorem's standard input and halt configurations. The selected
+source is 20 lines shorter than the polished baseline. It pushes the width terminator
+directly onto the raw stack, saving two transitions before the halt. The parser keeps
+the clock of four times the parameter-word length. The raw-input machine inherits the
+two checked polynomial composition bounds.
+
+Astra's warnings-as-errors build and axiom audit passed for all 82 declarations in the
+selected module, including private and generated declarations. The audited source has
+SHA-256 `9f5ce047e16cbeccf93d78de90bb3798ea0d65bf65dcc51f2c9b67770e9486ec`.
+[Selected source](FinalPinComposition.lean)
+
+The integrated `lake build` and a separate `lake env lean -DwarningAsError=true Audit.lean`
+both passed with the pinned dependencies. The package audit covered **11,079 declarations
+in 47 modules** and found only `propext`, `Classical.choice` and `Quot.sound`.

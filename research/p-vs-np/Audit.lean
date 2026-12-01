@@ -13,6 +13,7 @@ import GuardedEmission
 import FinalPinNumbering
 import FinalPinMachine
 import VerifierFinalPins
+import FinalPinComposition
 import GuardedVerifier
 import InitialPinMachine
 import InitialPins

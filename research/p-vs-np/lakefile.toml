@@ -15,7 +15,7 @@ name = "Audit"
 roots = [
   "Audit", "OMAStatements.S_opg_p_vs_np", "BitReduction", "CnfSat",
   "CnfTo3Cnf", "Control", "DenseRenumbering", "DictionaryConstruction",
-  "DictionaryLookup", "Dimensions", "EndpointWriter", "FinalPinMachine",
+  "DictionaryLookup", "Dimensions", "EndpointWriter", "FinalPinComposition", "FinalPinMachine",
   "FinalPinNumbering", "GuardedEmission", "VerifierFinalPins",
   "GuardedVerifier", "InitialPinMachine", "InitialPins", "InitialWitness", "LengthGate",
   "ManyOneReductions", "MultistackCnf", "NPClosure", "NPIntersection",

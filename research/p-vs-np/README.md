@@ -13,17 +13,17 @@ encoder for an arbitrary canonical verifier. [Theorem index](THEOREMS.md)
 1. **Cook–Levin machine.** For each fixed verifier `M` and witness-bound polynomial
    `b`, implement the full bitstring function `CookLevinVerifierCnf.verifierCnf M b x` as a
    polynomial-time `FinTM2` transducer over raw `x`, with the Mathlib `haltList`
-   output convention. The parameter transducer is checked. The accepting-row writer
-   emits the exact final suffix of the verifier CNF under a concrete numbering. It
-   starts with the unary width field and fixes the halt label, reset register, accepted
-   output and empty auxiliary stacks. The full machine still needs to feed that width
-   to the writer, use one numbering for all clause blocks, and compose their clocks.
+   output convention. The parameter transducer, width parser and accepting-row writer
+   compose to emit the exact ordered final suffix from raw input in polynomial time.
+   These clauses fix the halt label, reset register, accepted output and empty auxiliary
+   stacks. The full machine still needs one executable numbering for all clause blocks,
+   their ordered emission and a combined clock.
    The initial-pin writer emits framed input and padding units under a concrete row-zero
    numbering, and a separate theorem identifies the bits after relabelling to the
-   specification's numbering. The remaining parts need one shared executable numbering.
+   specification's numbering.
    The checked guarded transition templates and restricted single-stack writers cover
    parts of the emission. The CNF correctness and bit-length theorems give the
-   specification for checking the assembled machine. [Final-row theorem](VerifierFinalPins.lean)
+   specification for checking the assembled machine. [Raw-input final-row theorem](FinalPinComposition.lean)
 2. **NP-hardness and completeness.** Use a certified emitter and the verifier CNF
    equivalence to show `∀ L ∈ NPClass, PolyTimeManyOne L CnfSat.sat`. Exact raw
    3-SAT completeness then follows from `satThree_complete_of_sat_hard`, which takes
