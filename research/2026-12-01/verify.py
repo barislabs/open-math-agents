@@ -41,12 +41,19 @@ GROUPS = {
     "frobenius": (
         [f"s:{FROBENIUS}", f"r:{FROBENIUS}.R1", f"r:{FROBENIUS}.R1.H2.R2",
          f"local:{FROBENIUS}.R1.H2.R2.H2.R1"],
-        "HallNormalCoset CheckParent A5 AlternatingRoots SimpleLeaf PSL2Roots",
+        "HallNormalCoset CheckParent A5 AlternatingRoots SimpleLeaf PSL2Roots "
+        "PSL2SplitTorus PSL2Unipotents PSL2NonsplitTorus "
+        "AlternatingExtension SmallAlternatingDegrees AlternatingLeaf",
     ),
     "somos": (
         ["s:oeis-a101591"],
         "SomosDivisibility SomosOdd SomosModNine SomosPowerTwo",
     ),
+    "delannoy": (
+        ["s:oeis-a248136", "r:oeis-a248136.R1"],
+        "A248136H2",
+    ),
+    "a393831": (["s:oeis-a393831", "r:oeis-a393831.R1"], "Counting ProbabilityCoefficients"),
     "forests": (
         [f"s:{FORESTS}", f"r:{FORESTS}.R1", f"r:{FORESTS}.R1.H2.R1",
          f"local:{FORESTS}.R1.H2.R1.H1.R1"],

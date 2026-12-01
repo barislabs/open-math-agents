@@ -1,0 +1,38 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PrimeNumberTheoremAnd 55270df807213fc3584523d09e0311d7dc073ff5
+OMAStatements/S_mo_322491.lean  43c1c642b4585f4efb94414d92f8d19fbd2af077d23b3e0f8e803ea42b3947ec
+OMAStatements\S_mo_322491.lean:32:8: warning: declaration uses `sorry`
+OMAReductions/R_mo_322491_R1.lean  89bcee67f591591cbbad64d4f6b87c67aa9215a9856499f16c250662170d0726
+OMAReductions\R_mo_322491_R1.lean:63:4: warning: Unused tactic linter: `change _ = _ + _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LogRelativeGaps.lean  e8fff01626c30d306f8d750465f8eeba7ad13c5d16caa8bffd32bb1a2952fb23
+'SnakeProduct.summable_of_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSnakeH1.lean  4f05cbfc7f0fb13d8ebd9d86723c56cecbdfaf9387dd3843b9c2bf946468490b
+'SnakeProduct.h1_of_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SnakeProduct.h1_of_prime_in_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SnakeProduct.h1_of_theta_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SnakeProduct.h1_of_psi_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SnakeProduct.h1_of_quantitative_pnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSnakeMediumPNT.lean  403c538c3e450aab748a94bceabe8061f60850440a7d165fcbde025862ab529f
+'MediumPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SnakeProduct.h1_via_medium_pnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSnakeAbel.lean  aca9c67c328a9d6af3965df417592d50149fa078af20356b723a40e8b47e2e8b
+'PrimeSnakeH2.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.tendsto_of_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.tendsto_of_power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.h2_of_power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSnakeComparison.lean  07ff42f23a897e395a0a5fd9fab040bd8d0cb9b489546fe007a506b2c56d46cd
+'PrimeSnakeH2.Comparison.x_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.Comparison.x_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.Comparison.x_pnt_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.Comparison.x_square_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.Comparison.x_unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.Comparison.x_unweighted_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.Comparison.x_even_tends_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.Comparison.x_no_finite_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSnakeExactTarget.lean  24dd1295ebf8e7a0cd1f019061f61ed45431e72d207e02434cd94cdffd4abd73
+'PrimeSnakeH2.iff_oma_h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSnakeH2.oma_h2_of_power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 22 axiom reports.
