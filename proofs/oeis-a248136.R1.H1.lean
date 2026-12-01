@@ -19,11 +19,9 @@ private lemma choose_mul_fact {p : ℕ} (x k : ℕ) :
       (Nat.descFactorial_eq_factorial_mul_choose x k)
     push_cast [Nat.descFactorial_eq_prod_range] at he
     rw [mul_comm, ← he]
-    refine Finset.prod_congr rfl fun i hi => ?_
-    exact Nat.cast_sub ((Finset.mem_range.mp hi).le.trans h)
+    exact prod_congr rfl fun i hi => Nat.cast_sub ((mem_range.mp hi).le.trans h)
   · rw [Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero, zero_mul]
-    symm
-    exact Finset.prod_eq_zero (Finset.mem_range.mpr (show x < k by omega)) (sub_self _)
+    exact (prod_eq_zero (mem_range.mpr (Nat.lt_of_not_ge h)) (sub_self _)).symm
 
 /-- The cleared summand is the product of the paired falling and rising factors. -/
 private lemma term_mul_fact {p : ℕ} (x k : ℕ) :
