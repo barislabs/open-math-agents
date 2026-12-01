@@ -1,0 +1,155 @@
+diff --git a/IsTranscendentalPi/AnalyticEstimates.lean b/IsTranscendentalPi/AnalyticEstimates.lean
+index a2cbda1..0b455eb 100644
+--- a/IsTranscendentalPi/AnalyticEstimates.lean
++++ b/IsTranscendentalPi/AnalyticEstimates.lean
+@@ -87,7 +87,7 @@ lemma sum_intExpNegPoly_bound
+   let B : ℝ := Finset.sup' Finset.univ huniv_nonempty (fun i : Fin n => ‖a i‖ * M i)
+   have hB : ∀ i : Fin n, ‖a i‖ * M i ≤ B := by
+     intro i
+-    simpa [B] using
++    exact
+       (Finset.le_sup' (s := Finset.univ)
+         (f := fun j : Fin n => ‖a j‖ * M j) (by simp : i ∈ Finset.univ))
+   have hA0 : 0 ≤ A := by positivity
+@@ -221,7 +221,7 @@ lemma sum_Gp_asym_lbound
+   have hnotdvd :
+     ∀ᶠ p : {p : ℕ // Nat.Prime p} in Filter.atTop,
+       ¬ (p : ℕ) ∣ Int.natAbs (k * (c * T.coeff 0)) := by
+-    letI : Nonempty {p : ℕ // Nat.Prime p} := ⟨⟨2, by decide⟩⟩
++    let _ : Nonempty {p : ℕ // Nat.Prime p} := ⟨⟨2, by decide⟩⟩
+     rcases Nat.exists_infinite_primes (Int.natAbs (k * (c * T.coeff 0)) + 1) with ⟨q, hq, hqprime⟩
+     refine Filter.eventually_atTop.2 ?_
+     refine ⟨⟨q, hqprime⟩, ?_⟩
+diff --git a/IsTranscendentalPi/CalculusOnPoly.lean b/IsTranscendentalPi/CalculusOnPoly.lean
+index bd8c1b9..98ecdaf 100644
+--- a/IsTranscendentalPi/CalculusOnPoly.lean
++++ b/IsTranscendentalPi/CalculusOnPoly.lean
+@@ -74,7 +74,7 @@ lemma T_bounded
+   (T : ℤ[X]) (a : ℂ) : ∃ M : ℝ, ∀ t ∈ Set.uIoc (0 : ℝ) 1, ‖aeval (t * a) T‖ ≤ M := by
+   have hcont : Continuous (fun t : ℝ => aeval (t * a) T) := by
+     have hmul : Continuous (fun t : ℝ => (t : ℂ) * a) := by
+-      simpa using (Complex.continuous_ofReal.mul continuous_const)
++      exact (Complex.continuous_ofReal.mul continuous_const)
+     exact T.continuous_aeval.comp hmul
+   obtain ⟨M, hM⟩ := (isCompact_uIcc : IsCompact (Set.uIcc (0 : ℝ) 1)).exists_bound_of_continuousOn
+       hcont.continuousOn
+diff --git a/IsTranscendentalPi/ComplexExponential.lean b/IsTranscendentalPi/ComplexExponential.lean
+index 59fafc0..c890caf 100644
+--- a/IsTranscendentalPi/ComplexExponential.lean
++++ b/IsTranscendentalPi/ComplexExponential.lean
+@@ -91,7 +91,9 @@ lemma prod_one_add_cexp_split (s : Multiset ℂ) :
+       (map cexpMultisetSum (zeroSumPowerset s)).sum +
+         (map cexpMultisetSum (nonZeroSumPowerset s)).sum := by
+   rw [prod_map_add, antidiagonal_eq_map_powerset]
+-  simpa [cexpMultisetSum, Complex.exp_multiset_sum] using sum_cexp_powerset_split s
++  have h := sum_cexp_powerset_split s
++  unfold cexpMultisetSum at h ⊢
++  simpa [Complex.exp_multiset_sum] using h
+ 
+ /-- The multiset of all subset sums of `s`, i.e. `{ ∑_{x ∈ t} x | t ⊆ s }`. -/
+ def subsetSums {α : Type*} [AddCommMonoid α] (s : Multiset α) : Multiset α :=
+@@ -155,8 +157,9 @@ lemma sum_cexp_subsetSums_aroots_filter_ne_zero_eq_neg_count_zero
+   rw [prod_one_add_cexp_split (s := B.aroots ℂ)] at hprod
+   have hzero := sum_cexp_zeroSumPowerset_eq_count_zero_subsetSums (B.aroots ℂ)
+   rw [hzero] at hprod
++  unfold cexpMultisetSum at hprod
+   exact eq_neg_of_add_eq_zero_right <| by
+-    simpa [nonzeroSubsetSums, subsetSums, filter_map, Function.comp] using hprod
++    simpa [nonzeroSubsetSums, nonZeroSumPowerset, subsetSums, filter_map, Function.comp] using hprod
+ 
+ /-- If `f⁽ᵏ⁾` is differentiable at `t * x` for every `k ≤ n` and every `t ∈ [0, 1]`, then
+ `t ↦ exp(-t * x) *  ( f⁽ⁿ⁾(t * x) - f(t * x) )` is continuous on `[0, 1]`. -/
+@@ -178,7 +181,7 @@ lemma differentiableAt_exp_neg_mul_sum_iteratedDeriv
+   (hderiv : ∀ k ≤ n, DifferentiableAt ℂ (iteratedDeriv k f) (t * x)) :
+     DifferentiableAt ℝ (fun t : ℝ => cexp (-(t * x)) *
+           ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f (t * x)) t := by
+-  simpa using (differentiableAt_exp_neg_mul x t).mul
++  exact (differentiableAt_exp_neg_mul x t).mul
+     (differentiableAt_sum_iteratedDeriv f x n t hderiv)
+ 
+ /-- If `f⁽ᵏ⁾` is differentiable at `t x` for every `k ≤ n`, then with hasDeriv we have
+@@ -192,7 +195,7 @@ lemma deriv_exp_neg_mul_sum_iteratedDeriv
+     _ = deriv (fun t : ℝ => cexp (-(t * x))) t *
+           (∑ k ∈ Finset.range (n + 1), iteratedDeriv k f (t * x)) + cexp (-(t * x)) *
+             deriv (fun t : ℝ => ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f (t * x)) t := by
+-          simpa using (deriv_mul (differentiableAt_exp_neg_mul x t)
++          exact (deriv_mul (differentiableAt_exp_neg_mul x t)
+                         (differentiableAt_sum_iteratedDeriv f x n t hderiv))
+     _ = (-x * cexp (-(t * x))) * (∑ k ∈ Finset.range (n + 1), iteratedDeriv k f (t * x)) +
+           cexp (-(t * x)) * (∑ k ∈ Finset.range (n + 1), x * iteratedDeriv (k + 1) f (t * x)) := by
+diff --git a/IsTranscendentalPi/NivenPolynomials.lean b/IsTranscendentalPi/NivenPolynomials.lean
+index ff1e267..5c36d8e 100644
+--- a/IsTranscendentalPi/NivenPolynomials.lean
++++ b/IsTranscendentalPi/NivenPolynomials.lean
+@@ -136,7 +136,9 @@ lemma aeval_Fpd_at_nonzero (T : ℤ[X]) (p : ℕ) (a : ℂ) (ha : a ≠ 0)
+   have hroot' : 1 ≤ rootMultiplicity a (T.map (algebraMap ℤ ℂ)) := by
+     rcases Polynomial.mem_aroots'.1 hroot with ⟨hT0, hroot0⟩
+     exact Nat.succ_le_of_lt <|
+-      (Polynomial.rootMultiplicity_pos hT0).2 (by simpa [Polynomial.eval_map] using hroot0)
++      (Polynomial.rootMultiplicity_pos hT0).2 (by
++        rw [Polynomial.IsRoot, Polynomial.eval_map, ← Polynomial.aeval_def]
++        exact hroot0)
+   simpa [ha, sumStartpDerivFp] using
+     (aeval_Fpd T p 1 a (TwithRootNotZero T a hroot) hroot')
+ 
+diff --git a/IsTranscendentalPi/ScaledAuxiliaryPolynomial.lean b/IsTranscendentalPi/ScaledAuxiliaryPolynomial.lean
+index fc785b5..d9526e1 100644
+--- a/IsTranscendentalPi/ScaledAuxiliaryPolynomial.lean
++++ b/IsTranscendentalPi/ScaledAuxiliaryPolynomial.lean
+@@ -141,11 +141,7 @@ lemma aeval_RpolyFp_derivative_Fp
+         hks]
+       field_simp [pow_ne_zero k (by exact_mod_cast hc),
+         Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero p)]
+-      rw [div_eq_mul_inv]
+-      simpa [mul_assoc, mul_left_comm, mul_comm] using
+-        (mul_inv_cancel_right₀
+-          (pow_ne_zero k (by exact_mod_cast hc) : (c : ℂ) ^ k ≠ 0)
+-          (a m ^ k * ((c : ℂ) ^ s * (((derivative^[i] (Fp T p)).coeff k : ℤ) : ℂ))))
++      exact mul_comm _ _
+     · rw [← ScaledCoeffDerivFp_from_Sp (K := ℂ) T c p s i k hpi]
+       rw [Polynomial.coeff_eq_zero_of_natDegree_lt
+         (lt_of_le_of_lt hs (lt_of_not_ge hks))]
+@@ -227,7 +223,7 @@ lemma SumAevalGp_as_intSumAevalGp
+   rw [RescaledOf_natDegree T T' c hc hT, hd] at hs'
+   have hdeg : ((derivative^[i]) (Fp T p)).natDegree ≤ p * d - 1 := by omega
+   apply Eq.trans
+-  · simpa using (aeval_RpolyFp_derivative_Fp T c p (p * d - 1) i d a hpi hdeg hc).symm
++  · simpa only [div_eq_mul_inv, one_mul] using (aeval_RpolyFp_derivative_Fp T c p (p * d - 1) i d a hpi hdeg hc).symm
+   · simpa [intSumAevalGp, intAevalRpoly] using
+       Classical.choose_spec (RpolyFp_at_c_mul_eq_poly_of_monicRescaleOf
+                               T T' c p (p * d - 1) i d a hc hmonic hd hT hroots')
+diff --git a/IsTranscendentalPi/SubsetSumPolynomial.lean b/IsTranscendentalPi/SubsetSumPolynomial.lean
+index a5593c5..d1438c0 100644
+--- a/IsTranscendentalPi/SubsetSumPolynomial.lean
++++ b/IsTranscendentalPi/SubsetSumPolynomial.lean
+@@ -66,7 +66,7 @@ lemma powerset_map_eq {α β : Type*} (f : α → β) (s : Multiset α) :
+ lemma varsFin_IsSymmetric (n : ℕ) (e : Equiv.Perm (Fin n)) :
+     Multiset.map (MvPolynomial.rename e) (varsFin n) = varsFin n := by
+   rw [varsFin, Multiset.map_map]
+-  simpa using e.ofFn_comp_perm (fun i : Fin n => (MvPolynomial.X i : MvPolynomial (Fin n) ℤ))
++  simpa [Function.comp_def] using e.ofFn_comp_perm (fun i : Fin n => (MvPolynomial.X i : MvPolynomial (Fin n) ℤ))
+ 
+ /-- The multiset of subset sums of `X₀, …, Xₙ₋₁` is invariant under permutation of the
+ variables. -/
+@@ -365,13 +365,17 @@ lemma aroots_of_T
+     (hT' : T'.map (algebraMap ℚ ℂ) = polyOfNonzeroSubsetSums (valuesFin r))
+     (ha : nonzeroSubsetSums (valuesFin r) = valuesFin a) : T.aroots ℂ = valuesFin a := by
+   have hmapC : T.map (algebraMap ℤ ℂ) = (c : ℂ) • (T'.map (algebraMap ℚ ℂ)) := by
+-    simpa [Polynomial.map_map, smul_eq_C_mul, map_mul] using
+-      congrArg (Polynomial.map (algebraMap ℚ ℂ)) hT
++    have h := congrArg (Polynomial.map (algebraMap ℚ ℂ)) hT
++    change (T.map (Int.castRingHom ℚ)).map (algebraMap ℚ ℂ) = _ at h
++    rw [Polynomial.map_map] at h
++    rw [IsScalarTower.algebraMap_eq ℤ ℚ ℂ]
++    simpa [smul_eq_C_mul, map_mul] using h
+   calc
+     _ = (T'.map (algebraMap ℚ ℂ)).aroots ℂ := by
+       rw [Polynomial.aroots_def, Polynomial.aroots_def, hmapC, smul_eq_C_mul]
+-      simpa using Polynomial.roots_C_mul (Polynomial.map (algebraMap ℚ ℂ) T')
+-        (by exact_mod_cast hc)
++      have hc' : (c : ℂ) ≠ 0 := by exact_mod_cast hc
++      simpa only [Polynomial.C_eq_intCast, Algebra.algebraMap_self, Polynomial.map_id] using
++        Polynomial.roots_C_mul (Polynomial.map (algebraMap ℚ ℂ) T') hc'
+     _ = T'.aroots ℂ := by simp [Polynomial.aroots_def]
+     _ = _ := aroots_of_T' T' d n r a hT' ha
+ 
