@@ -44,6 +44,7 @@ import UnaryBlocks
 import UpstreamBridge
 import UpstreamR1
 import VerifierCnf
+import VerifierInitialPins
 import VerifierSharedPins
 import WitnessNormalForm
 import WriterMachine

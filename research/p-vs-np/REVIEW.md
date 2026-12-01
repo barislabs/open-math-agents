@@ -56,3 +56,23 @@ The selected files passed the pinned Lean 4.33.1 and Mathlib package build and
 standalone audit with warnings treated as errors. The audit covered **11,124
 declarations in 48 modules** and permitted only `propext`, `Classical.choice` and
 `Quot.sound`. [Audited modules](Audit.lean)
+
+## Raw initial-pin writer addendum
+
+GPT-6.2 Sol xhigh preserved the first verified proofs for the seeded writer and
+its raw-input bridge. GPT-6.2 Astra xhigh checked the ordered shared-numbering
+claim against the legacy slot layout and Mathlib's `haltList` convention. The
+selected proofs have 801 lines across the two modules, down from 843 in the first
+verified version and 845 after the first polish. The shorter proofs reuse the
+checked frame length and list concatenation lemmas. The raw bridge keeps the
+compiled machine, its alphabets and its clock.
+
+The independently checked cases cover a zero seed and empty instance, both
+instance bit values, omitted witness cells, exact-width input, non-empty padding
+and the position of the unary seed. The shared numbering prerequisite is
+[commit `4079cf88647a`](https://github.com/barislabs/open-math-agents/commit/4079cf88647a2521f51bc924118c6b18a531eda1).
+
+The pinned Lean 4.33.1 integrated build and standalone audit checked the selected
+files with warnings as errors and all nine dependency revisions matched the manifest.
+The audit covered **11,207 declarations in 49 modules**, permitting only `propext`,
+`Classical.choice` and `Quot.sound`. [Audited modules](Audit.lean)

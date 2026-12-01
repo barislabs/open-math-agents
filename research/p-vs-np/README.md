@@ -13,15 +13,13 @@ encoder for an arbitrary canonical verifier. [Theorem index](THEOREMS.md)
 1. **Cook–Levin machine.** For each fixed verifier `M` and witness-bound polynomial
    `b`, implement the full bitstring function `CookLevinVerifierCnf.verifierCnf M b x` as a
    polynomial-time `FinTM2` transducer over raw `x`, with the Mathlib `haltList`
-   output convention. The parameter transducer and both pin writers are checked.
-   The shared numbering keeps the final writer's consecutive indices and relabels the
-   initial writer's framed input and padding units in clause order. With distinct
-   rows, the initial indices shift by the number of final pins. At time zero, any
-   overlapping atom keeps its final-pin index. The relabelled verifier CNF has the
-   same bounded-witness semantics. The full machine still needs to feed the width to
-   the final writer, implement the remaining clause blocks in the shared numbering,
-   and compose the clocks. The checked guarded transition templates and restricted
-   single-stack writers cover parts of the emission. [Theorem index](THEOREMS.md#cooklevin-components)
+   output convention. The initial writer now computes the canonical shared indices
+   from the raw instance and emits its framed input and padding units in clause order.
+   The shared numbering keeps the final writer's consecutive indices and preserves
+   the bounded-witness semantics. The full machine still needs to assemble the pin
+   writers with the other clause blocks in the shared numbering and compose their
+   clocks. The checked guarded transition templates and restricted single-stack
+   writers cover parts of the emission. [Theorem index](THEOREMS.md#cooklevin-components)
 2. **NP-hardness and completeness.** Use a certified emitter and the verifier CNF
    equivalence to show `∀ L ∈ NPClass, PolyTimeManyOne L CnfSat.sat`. Exact raw
    3-SAT completeness then follows from `satThree_complete_of_sat_hard`, which takes
@@ -36,9 +34,15 @@ encoder for an arbitrary canonical verifier. [Theorem index](THEOREMS.md)
 For a fixed verifier, `sharedVerifierIndex` and `sharedVerifierEquiv` run with supplied
 finite alphabet lists and decidable equality. The final-pin bridge requires the
 canonical stack-key order. The ordered translation back to the original unary indices
-uses the original proof-level numbering. With zero width, the final block still has
-its two control pins. Empty inputs use the existing framed terminator, subject to the
-same width bound as other inputs. [Verifier bridge](VerifierSharedPins.lean)
+uses the original proof-level numbering. At time zero, overlapping initial and final
+atoms reuse their final-pin IDs. With zero width, the final block still has its two
+control pins. Empty inputs use the existing framed terminator, subject to the same
+width bound as other inputs. [Verifier bridge](VerifierSharedPins.lean)
+
+The canonical verifier takes at least one transition, so the raw initial-pin writer
+seeds its index counter with `2 + keyCount * width`. The checked parameter machine
+emits that seed in the first unary field, followed by the usual width and witness cap.
+[Raw-input certificate](VerifierInitialPins.lean)
 
 ## Reproduce
 

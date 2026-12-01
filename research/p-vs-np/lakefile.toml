@@ -24,5 +24,5 @@ roots = [
   "SharedPinNumbering", "SuffixBits", "TableauRows", "TM2Control", "TM2FiniteAlphabet",
   "TM2Multistack", "TM2Tableau", "Transducer", "Translation",
   "Unary", "UnaryBlocks", "UpstreamBridge", "UpstreamR1",
-  "VerifierCnf", "VerifierSharedPins", "WitnessNormalForm", "WriterMachine",
+  "VerifierCnf", "VerifierInitialPins", "VerifierSharedPins", "WitnessNormalForm", "WriterMachine",
 ]
