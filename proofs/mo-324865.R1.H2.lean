@@ -43,7 +43,7 @@ private theorem principal_norm (d j : ℕ) :
 theorem OMA.solution : OMA.R_mo_324865_R1.H2 := by
   intro n hn z _ hpow hbad
   let d := orderOf z
-  have hz : IsPrimitiveRoot z d := ⟨pow_orderOf_eq_one z, fun _ h => orderOf_dvd_of_pow_eq_one h⟩
+  have hz : IsPrimitiveRoot z d := IsPrimitiveRoot.orderOf z
   have at_one : z ≠ 1 := by
     intro hz1
     rw [hz1] at hbad
@@ -69,10 +69,7 @@ theorem OMA.solution : OMA.R_mo_324865_R1.H2 := by
   have hdn : n < d := by
     by_contra! hdn
     have hzero : ∑ j ∈ range (d - 1 + 1), z ^ j = 0 := by
-      have h := geom_sum_mul z d
-      rw [hz.pow_eq_one, sub_self] at h
-      rw [Nat.sub_add_cancel hd]
-      exact (mul_eq_zero.mp h).resolve_right (sub_ne_zero.mpr at_one)
+      simpa only [Nat.sub_add_cancel hd] using hz.geom_sum_eq_zero hd1
     rw [prod_eq_zero (mem_range.mpr (by omega : d - 1 < n)) hzero] at hbad
     norm_num at hbad
   let w := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / d)
