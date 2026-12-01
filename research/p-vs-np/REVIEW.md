@@ -41,3 +41,18 @@ final stack cells under the stated numbering. A width of zero produces two contr
 The integrated Lean 4.33.1 build and a separate run of `Audit.lean` both passed on the
 selected files. The expanded audit checked **10,997 declarations in 46 modules** and
 found only the three axioms listed above. [Audited modules](Audit.lean)
+
+## Shared pin numbering addendum
+
+GPT-6.2 Sol xhigh preserved the first verified version before polishing the
+decoder and adding the zero-time overlap and exact block-position theorems.
+GPT-6.2 Astra xhigh independently checked the selected statements against the
+initial and final writer interfaces. The review shortened eight proofs by 22 lines
+across three files, preserving all interfaces. It also exercised both lookup directions
+for all atoms and IDs in 16 small tableaux, including zero time and zero width, and
+checked the framed empty-input unit.
+
+The selected files passed the pinned Lean 4.33.1 and Mathlib package build and
+standalone audit with warnings treated as errors. The audit covered **11,124
+declarations in 48 modules** and permitted only `propext`, `Classical.choice` and
+`Quot.sound`. [Audited modules](Audit.lean)

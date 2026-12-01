@@ -13,17 +13,15 @@ encoder for an arbitrary canonical verifier. [Theorem index](THEOREMS.md)
 1. **Cook–Levin machine.** For each fixed verifier `M` and witness-bound polynomial
    `b`, implement the full bitstring function `CookLevinVerifierCnf.verifierCnf M b x` as a
    polynomial-time `FinTM2` transducer over raw `x`, with the Mathlib `haltList`
-   output convention. The parameter transducer is checked. The accepting-row writer
-   emits the exact final suffix of the verifier CNF under a concrete numbering. It
-   starts with the unary width field and fixes the halt label, reset register, accepted
-   output and empty auxiliary stacks. The full machine still needs to feed that width
-   to the writer, use one numbering for all clause blocks, and compose their clocks.
-   The initial-pin writer emits framed input and padding units under a concrete row-zero
-   numbering, and a separate theorem identifies the bits after relabelling to the
-   specification's numbering. The remaining parts need one shared executable numbering.
-   The checked guarded transition templates and restricted single-stack writers cover
-   parts of the emission. The CNF correctness and bit-length theorems give the
-   specification for checking the assembled machine. [Final-row theorem](VerifierFinalPins.lean)
+   output convention. The parameter transducer and both pin writers are checked.
+   The shared numbering keeps the final writer's consecutive indices and relabels the
+   initial writer's framed input and padding units in clause order. With distinct
+   rows, the initial indices shift by the number of final pins. At time zero, any
+   overlapping atom keeps its final-pin index. The relabelled verifier CNF has the
+   same bounded-witness semantics. The full machine still needs to feed the width to
+   the final writer, implement the remaining clause blocks in the shared numbering,
+   and compose the clocks. The checked guarded transition templates and restricted
+   single-stack writers cover parts of the emission. [Theorem index](THEOREMS.md#cooklevin-components)
 2. **NP-hardness and completeness.** Use a certified emitter and the verifier CNF
    equivalence to show `∀ L ∈ NPClass, PolyTimeManyOne L CnfSat.sat`. Exact raw
    3-SAT completeness then follows from `satThree_complete_of_sat_hard`, which takes
@@ -32,6 +30,15 @@ encoder for an arbitrary canonical verifier. [Theorem index](THEOREMS.md)
    `H2_iff_separation` proves equivalence to the fixed-length witness obligation in
    the upstream reduction. It leaves the existence of a language outside P open.
    [Clay Mathematics Institute problem page](https://www.claymath.org/millennium/p-vs-np/)
+
+## Shared pin numbering
+
+For a fixed verifier, `sharedVerifierIndex` and `sharedVerifierEquiv` run with supplied
+finite alphabet lists and decidable equality. The final-pin bridge requires the
+canonical stack-key order. The ordered translation back to the original unary indices
+uses the original proof-level numbering. With zero width, the final block still has
+its two control pins. Empty inputs use the existing framed terminator, subject to the
+same width bound as other inputs. [Verifier bridge](VerifierSharedPins.lean)
 
 ## Reproduce
 
@@ -66,5 +73,8 @@ every research module for axiom dependencies, permitting only `propext`,
   [Reduction PR #132907](https://github.com/lefttosolve2/open-math-agents/pull/132907)
 - Mathlib supplies `FinTM2`, `TM2ComputableInPolyTime` and their computation model.
   [Pinned Mathlib source](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+- The shared numbering extends the initial-pin and final-pin correspondences from the
+  pinned research baseline. Its inverse lookup uses the same list-position principle
+  as the baseline's dense CNF relabelling. [Baseline at `6f9d7d1`](https://github.com/barislabs/open-math-agents/tree/6f9d7d1c9f8c1a700c27adc260a6389281a95449/research/p-vs-np)
 - The Left to Solve wrappers retain the upstream Apache 2.0 licence and notices.
   [LICENSE](LICENSE) · [NOTICE](NOTICE)

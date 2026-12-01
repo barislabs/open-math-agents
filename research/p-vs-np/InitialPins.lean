@@ -23,6 +23,13 @@ def offset : Option Bool → ℕ
   | some false => 1
   | some true => 2
 
+/-- The writer's offsets are exactly the three cell-value codes. -/
+def offsetEquiv : Option Bool ≃ Fin 3 where
+  toFun v := ⟨offset v, by cases v with | none => decide | some b => cases b <;> decide⟩
+  invFun s := if s.val = 0 then none else some (s.val = 2)
+  left_inv v := by cases v with | none => rfl | some b => cases b <;> rfl
+  right_inv := by decide
+
 /-- A positive unit at input cell `i`. -/
 def pin (i : ℕ) (v : Option Bool) : Formula :=
   [[⟨3 * i + offset v, true⟩]]
@@ -91,6 +98,21 @@ private theorem slots_length {x : Bits} {w b : ℕ}
   simp only [slots, List.length_append, List.length_map, List.length_replicate]
   omega
 
+/-- Every literal the writer emits is in its local row-zero numbering range. -/
+theorem pinSlots_index_lt {x : Bits} {w b : ℕ}
+    (room : (encodeBitsWithEnd x).length + b ≤ w) {cl : List Literal} {l : Literal}
+    (hcl : cl ∈ pinSlots 0 (slots x w b)) (hl : l ∈ cl) : l.index < 3 * w := by
+  rw [pinSlots_enumerate] at hcl
+  obtain ⟨i, _, hv⟩ := List.mem_flatMap.mp hcl
+  obtain ⟨v, _, h⟩ := List.mem_flatMap.mp hv
+  obtain rfl := List.mem_singleton.mp h
+  obtain rfl := List.mem_singleton.mp hl
+  have hi := lt_of_lt_of_eq i.isLt (slots_length room)
+  have hs := (offsetEquiv v).isLt
+  change offset v < 3 at hs
+  simp only [Nat.zero_add]
+  omega
+
 private theorem slots_get {x : Bits} {w b : ℕ} (i : ℕ) (hi : i < (slots x w b).length) :
     (slots x w b)[i] =
       if i < (encodeBitsWithEnd x).length then some (encodeBitsWithEnd x)[i]?
@@ -111,22 +133,18 @@ variable (M : TM2ComputableInPolyTime encodeBitPair encodeBool R)
 open InitialWitness (VerifierAtom inputAtom)
 
 /-- Decode the emitted index to exactly the corresponding verifier input atom. -/
-noncomputable def decodeAtom (n w j : ℕ) : VerifierAtom M n w :=
+def decodeAtom (n w j : ℕ) : VerifierAtom M n w :=
   if h : j / 3 < w then
-    inputAtom M n w ⟨j / 3, h⟩ (if j % 3 = 0 then none else some (j % 3 = 2))
+    inputAtom M n w ⟨j / 3, h⟩ (offsetEquiv.symm ⟨j % 3, Nat.mod_lt _ (by decide)⟩)
   else (0, .inl none)
 
 /-- Every pin index has the correct cell and value, including the empty marker. -/
 theorem decodeAtom_address (n w : ℕ) (i : Fin w) (v : Option Bool) :
     decodeAtom M n w (3 * i.val + offset v) = inputAtom M n w i v := by
-  have hi := i.isLt
-  have test (c : ℕ) (hc : c < 3) :
-      (3 * i.val + c) / 3 = i.val ∧ (3 * i.val + c) % 3 = c := by omega
-  obtain ⟨h1, h1'⟩ := test 1 (by decide)
-  obtain ⟨h2, h2'⟩ := test 2 (by decide)
-  cases v with
-  | none => simp [decodeAtom, offset, hi]
-  | some b => cases b <;> simp [decodeAtom, offset, h1, h1', h2, h2', hi]
+  have hs : offset v < 3 := (offsetEquiv v).isLt
+  have hd : (3 * i.val + offset v) / 3 = i.val := by omega
+  simp [decodeAtom, hd, i.isLt, Nat.add_mod, Nat.mod_eq_of_lt hs]
+  exact congrArg (inputAtom M n w i) (offsetEquiv.symm_apply_apply v)
 
 /-- The units after the no-holes block in the original initial constraints. -/
 noncomputable def originalPins (n w : ℕ) (x : Bits) (b : ℕ) : Clauses (VerifierAtom M n w) :=

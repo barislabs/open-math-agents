@@ -21,8 +21,8 @@ roots = [
   "ManyOneReductions", "MultistackCnf", "NPClosure", "NPIntersection",
   "PackedVerifier", "PairReduction", "PairVerifier", "ParameterMachine",
   "RawThreeSat", "RestrictProgram", "RowTransducer", "Scanner",
-  "SuffixBits", "TableauRows", "TM2Control", "TM2FiniteAlphabet",
+  "SharedPinNumbering", "SuffixBits", "TableauRows", "TM2Control", "TM2FiniteAlphabet",
   "TM2Multistack", "TM2Tableau", "Transducer", "Translation",
   "Unary", "UnaryBlocks", "UpstreamBridge", "UpstreamR1",
-  "VerifierCnf", "WitnessNormalForm", "WriterMachine",
+  "VerifierCnf", "VerifierSharedPins", "WitnessNormalForm", "WriterMachine",
 ]

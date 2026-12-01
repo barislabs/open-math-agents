@@ -26,15 +26,15 @@ abbrev VerifierAtom (n w : ℕ) := Atom (verifierAlphabet M) n w
 abbrev VerifierRow (w : ℕ) := FiniteRow (verifierAlphabet M) w
 
 /-- The verifier's two input symbols belong to the supported input alphabet. -/
-noncomputable def bitSymbol (b : Bool) : ↥(verifierAlphabet M M.tm.k₀) :=
+def bitSymbol (b : Bool) : ↥(verifierAlphabet M M.tm.k₀) :=
   ⟨M.inputAlphabet.symm b, verifier_init_supported M [b] M.tm.k₀ _ (by simp [initList])⟩
 
 /-- Encode a Boolean input cell, preserving the empty marker. -/
-noncomputable def bitCell (v : Option Bool) : Cell (verifierAlphabet M M.tm.k₀) :=
+def bitCell (v : Option Bool) : Cell (verifierAlphabet M M.tm.k₀) :=
   v.map (bitSymbol M)
 
 /-- Every supported input cell is either empty or the image of a unique Boolean. -/
-noncomputable def inputCellEquiv : Option Bool ≃ Cell (verifierAlphabet M M.tm.k₀) where
+def inputCellEquiv : Option Bool ≃ Cell (verifierAlphabet M M.tm.k₀) where
   toFun := bitCell M
   invFun := Option.map (fun v => M.inputAlphabet v.val)
   left_inv v := by cases v <;> simp [bitCell, bitSymbol]
@@ -46,7 +46,7 @@ def cellAtom (t : Fin (n + 1)) (k : M.tm.K) (i : Fin w) (c : Cell (verifierAlpha
   (t, .inr (.inr ⟨k, i, c⟩))
 
 /-- Row-zero atom family for the Boolean input stack. -/
-noncomputable def inputAtom (n w : ℕ) (i : Fin w) (v : Option Bool) : VerifierAtom M n w :=
+def inputAtom (n w : ℕ) (i : Fin w) (v : Option Bool) : VerifierAtom M n w :=
   cellAtom M 0 M.tm.k₀ i (bitCell M v)
 
 /-- An assignment realises one finite row at a given tableau time. -/

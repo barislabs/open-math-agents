@@ -30,6 +30,7 @@ import RawThreeSat
 import RestrictProgram
 import RowTransducer
 import Scanner
+import SharedPinNumbering
 import SuffixBits
 import TableauRows
 import TM2Control
@@ -43,6 +44,7 @@ import UnaryBlocks
 import UpstreamBridge
 import UpstreamR1
 import VerifierCnf
+import VerifierSharedPins
 import WitnessNormalForm
 import WriterMachine
 

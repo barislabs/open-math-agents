@@ -65,24 +65,50 @@ theorem mem_allAtoms (a : Atom Γ Λ σ n w) : a ∈ allAtoms A n w := by
 
 variable [DecidableEq K] [DecidableEq Λ] [DecidableEq σ] [∀ k, DecidableEq (Γ k)]
 
+/-- Complete a preferred prefix by listing the remaining atoms once. -/
+def completeEnumeration (p : List (Atom Γ Λ σ n w)) : List (Atom Γ Λ σ n w) :=
+  p ++ ((allAtoms A n w).filter (fun a => decide (a ∉ p))).dedup
+
+/-- Every atom occurs, even when the preferred prefix mentions only some of them. -/
+theorem mem_completeEnumeration (p : List (Atom Γ Λ σ n w)) (a : Atom Γ Λ σ n w) :
+    a ∈ completeEnumeration A p := by
+  by_cases h : a ∈ p
+  · exact List.mem_append_left _ h
+  · simp [completeEnumeration, h, mem_allAtoms]
+
+/-- Completing a duplicate-free prefix preserves uniqueness. -/
+theorem completeEnumeration_nodup {p : List (Atom Γ Λ σ n w)} (hp : p.Nodup) :
+    (completeEnumeration A p).Nodup := by
+  refine List.nodup_append'.mpr ⟨hp, List.nodup_dedup _, ?_⟩
+  intro a ha hb
+  exact (of_decide_eq_true (List.mem_filter.mp (List.mem_dedup.mp hb)).2) ha
+
+/-- Search and list lookup are inverse for any completed duplicate-free prefix. -/
+def completeEquiv {p : List (Atom Γ Λ σ n w)} (hp : p.Nodup) :
+    Atom Γ Λ σ n w ≃ Fin (completeEnumeration A p).length where
+  toFun a := ⟨(completeEnumeration A p).idxOf a,
+    List.idxOf_lt_length_iff.mpr (mem_completeEnumeration A p a)⟩
+  invFun i := (completeEnumeration A p)[i.val]
+  left_inv a := List.getElem_idxOf (List.idxOf_lt_length_iff.mpr (mem_completeEnumeration A p a))
+  right_inv i := Fin.ext ((completeEnumeration_nodup A hp).idxOf_getElem i.val i.isLt)
+
+/-- Completing a prefix leaves every identifier in the prefix unchanged. -/
+theorem idxOf_completeEnumeration_of_mem {p : List (Atom Γ Λ σ n w)} {a : Atom Γ Λ σ n w}
+    (ha : a ∈ p) : (completeEnumeration A p).idxOf a = p.idxOf a := by
+  rw [completeEnumeration, List.idxOf_append_of_mem ha]
+
 /-- Put the pinned atoms first and keep one copy of each remaining atom. -/
 def enumeration (r : Row Γ Λ σ w) : List (Atom Γ Λ σ n w) :=
-  let p := pinAtoms A r
-  p ++ ((allAtoms A n w).filter (fun a => decide (a ∉ p))).dedup
+  completeEnumeration A (pinAtoms A r)
 
 /-- The list contains every atom. -/
 theorem mem_enumeration (r : Row Γ Λ σ w) (a : Atom Γ Λ σ n w) :
-    a ∈ enumeration A r := by
-  by_cases h : a ∈ pinAtoms A (n := n) r
-  · exact List.mem_append_left _ h
-  · simp [enumeration, h, mem_allAtoms]
+    a ∈ enumeration A r := mem_completeEnumeration A _ a
 
 /-- With unique stack keys, the list enumerates every atom exactly once. -/
 theorem enumeration_nodup (h : A.keys.Nodup) (r : Row Γ Λ σ w) :
-    (enumeration A (n := n) r).Nodup := by
-  refine List.nodup_append'.mpr ⟨pinAtoms_nodup A h r, List.nodup_dedup _, ?_⟩
-  intro a ha hb
-  exact (of_decide_eq_true (List.mem_filter.mp (List.mem_dedup.mp hb)).2) ha
+    (enumeration A (n := n) r).Nodup :=
+  completeEnumeration_nodup A (pinAtoms_nodup A h r)
 
 /-- Compute the dense index by searching the finite list. -/
 def index (r : Row Γ Λ σ w) (a : Atom Γ Λ σ n w) : ℕ :=
@@ -90,17 +116,14 @@ def index (r : Row Γ Λ σ w) (a : Atom Γ Λ σ n w) : ℕ :=
 
 /-- Index and list lookup are inverse on the entire tableau universe. -/
 def indexEquiv (h : A.keys.Nodup) (r : Row Γ Λ σ w) :
-    Atom Γ Λ σ n w ≃ Fin (enumeration A (n := n) r).length where
-  toFun a := ⟨index A r a, List.idxOf_lt_length_iff.mpr (mem_enumeration A r a)⟩
-  invFun i := (enumeration A r)[i.val]
-  left_inv a := List.getElem_idxOf (List.idxOf_lt_length_iff.mpr (mem_enumeration A r a))
-  right_inv i := Fin.ext ((enumeration_nodup A h r).idxOf_getElem i.val i.isLt)
+    Atom Γ Λ σ n w ≃ Fin (enumeration A (n := n) r).length :=
+  completeEquiv A (pinAtoms_nodup A h r)
 
 /-- The pin at list position i receives index i. -/
 theorem index_get_pin (h : A.keys.Nodup) (r : Row Γ Λ σ w)
     (i : Fin (pinAtoms A (n := n) r).length) :
     index A r (pinAtoms A r)[i.val] = i.val := by
-  rw [index, enumeration, List.idxOf_append_of_mem (List.getElem_mem i.isLt)]
+  rw [index, enumeration, idxOf_completeEnumeration_of_mem A (List.getElem_mem i.isLt)]
   exact (pinAtoms_nodup A h r).idxOf_getElem i.val i.isLt
 
 /-- The formula of consecutive positive units beginning at start. -/
@@ -118,9 +141,11 @@ private theorem units_eq_map (start count : ℕ) :
       List.map_map, Function.comp_def, Fin.val_succ]
     simp [Nat.add_right_comm, Nat.add_assoc]
 
-/-- Numbering the encoder's final block gives these exact ordered positive units. -/
-theorem number_pinRow (h : A.keys.Nodup) (r : Row Γ Λ σ w) :
-    number (index A r) (pinRow A (rowVars (Fin.last n)) r) =
+omit [DecidableEq K] [DecidableEq Λ] [DecidableEq σ] [∀ k, DecidableEq (Γ k)] in
+/-- Any numbering with the final prefix gives the same ordered positive units. -/
+theorem number_pinRow_of_index (r : Row Γ Λ σ w) (idx : Atom Γ Λ σ n w → ℕ)
+    (hidx : ∀ i : Fin (pinAtoms A (n := n) r).length, idx (pinAtoms A r)[i.val] = i.val) :
+    number idx (pinRow A (rowVars (Fin.last n)) r) =
       units 0 (2 + A.keys.length * w) := by
   have hp : pinRow A (rowVars (Fin.last n)) r =
       (pinAtoms A (n := n) r).map (fun a => [(a, true)]) := by
@@ -130,7 +155,13 @@ theorem number_pinRow (h : A.keys.Nodup) (r : Row Γ Λ σ w) :
   rw [hp, ← pinAtoms_length (n := n) A r, units_eq_map]
   simp only [number, List.map_map, Function.comp_def, List.map_cons, List.map_nil, Nat.zero_add]
   rw [← List.ofFn_getElem_eq_map, ← List.ofFn_eq_map]
-  simp only [index_get_pin A h r]
+  simp only [hidx]
+
+/-- Numbering the encoder's final block gives these exact ordered positive units. -/
+theorem number_pinRow (h : A.keys.Nodup) (r : Row Γ Λ σ w) :
+    number (index A r) (pinRow A (rowVars (Fin.last n)) r) =
+      units 0 (2 + A.keys.length * w) :=
+  number_pinRow_of_index A r (index A r) (index_get_pin A h r)
 
 #print axioms indexEquiv
 #print axioms number_pinRow

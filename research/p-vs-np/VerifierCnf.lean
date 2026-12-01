@@ -20,8 +20,6 @@ open scoped BigOperators
 
 attribute [local instance] FinTM2.kDecidableEq FinTM2.kFin FinTM2.ΛFin FinTM2.σFin
 
-noncomputable section
-
 variable {R : List Bool × List Bool → Bool}
 variable (M : TM2ComputableInPolyTime encodeBitPair encodeBool R)
 variable {n w : ℕ}
@@ -65,7 +63,7 @@ theorem realises_encoderAtom (a : InitialWitness.VerifierAtom M n w → Bool) (t
     | cell k i => exact hs k i
 
 /-- Enumerate just the verifier's finite control and supported stack values. -/
-def encoderAlphabet :
+noncomputable def encoderAlphabet :
     TM2MultistackCnf.Alphabet (fun k => ↥(verifierAlphabet M k)) M.tm.Λ M.tm.σ where
   keys := Finset.univ.toList
   labels := Finset.univ.toList
@@ -86,7 +84,7 @@ def encoderAlphabet :
     exact (Finset.le_sup (f := fun k => Fintype.card (Cell (verifierAlphabet M k)))
       (Finset.mem_univ k)).trans ((le_max_right _ _).trans (le_max_right _ _))
 
-abbrev program := restrictProgram M.tm (verifierSeed M)
+noncomputable abbrev program := restrictProgram M.tm (verifierSeed M)
 abbrev acceptingOutput := (encodeBool true).map M.outputAlphabet.symm
 
 /-- Pack the whole canonical halt configuration with its supported output cells. -/
@@ -96,6 +94,8 @@ def acceptingRow (w : ℕ) : RestrictedRow M w :=
     match h : (c.stk k)[i.val]? with
     | none => none
     | some v => some ⟨v, verifier_halt_supported M true k v (List.mem_of_getElem? h)⟩⟩
+
+noncomputable section
 
 /-- Erasure recovers the exact halt label, reset register and stacks. -/
 theorem erase_acceptingRow (w : ℕ) :
