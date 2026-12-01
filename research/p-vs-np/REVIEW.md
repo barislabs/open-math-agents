@@ -30,3 +30,14 @@ matched [lake-manifest.json](lake-manifest.json). The Lean sources were rebuilt 
 the isolated package using those installed dependencies. The final Lake build passed.
 The audit checked 10,751 declarations across 43 modules, including private proofs and
 generated declarations, and found only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Final-row emitter addendum
+
+GPT-6.2 Astra xhigh independently reviewed the numbering, machine and verifier bridge.
+The review removed 19 lines across the three files while preserving their 57 top-level
+declaration headers. The selected output fixes the halt label, reset register and all
+final stack cells under the stated numbering. A width of zero produces two control pins.
+
+The integrated Lean 4.33.1 build and a separate run of `Audit.lean` both passed on the
+selected files. The expanded audit checked **10,997 declarations in 46 modules** and
+found only the three axioms listed above. [Audited modules](Audit.lean)

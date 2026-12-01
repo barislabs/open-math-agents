@@ -10,6 +10,9 @@ import DictionaryLookup
 import Dimensions
 import EndpointWriter
 import GuardedEmission
+import FinalPinNumbering
+import FinalPinMachine
+import VerifierFinalPins
 import GuardedVerifier
 import InitialPinMachine
 import InitialPins
