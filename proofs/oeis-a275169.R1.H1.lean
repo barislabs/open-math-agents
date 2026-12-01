@@ -93,11 +93,8 @@ theorem OMA.solution : OMA.R_oeis_a275169_R1.H1 := by
       n = x^3 + 2*y^2 + z^2} = (exceptions.toFinset : Set ℕ) := by
     ext n
     simp only [Set.mem_ofPred_eq, Finset.mem_coe, List.mem_toFinset]
-    constructor
-    · exact fun ⟨_, hn, hrep⟩ => (missing_iff n hn).mpr hrep
-    · intro h
-      obtain ⟨hp, hn⟩ := exceptions_data.2.2 n h
-      exact ⟨hp, hn, (missing_iff n hn).mp h⟩
-  constructor
-  · simpa only [heq, Set.ncard_coe_finset] using exceptions_data.1
-  · exact (missing_iff 375565 le_rfl).mp exceptions_data.2.1
+    refine ⟨fun ⟨_, hn, h⟩ => (missing_iff n hn).mpr h, fun h => ?_⟩
+    obtain ⟨hp, hn⟩ := exceptions_data.2.2 n h
+    exact ⟨hp, hn, (missing_iff n hn).mp h⟩
+  refine ⟨?_, (missing_iff 375565 le_rfl).mp exceptions_data.2.1⟩
+  simpa only [heq, Set.ncard_coe_finset] using exceptions_data.1
