@@ -101,12 +101,20 @@ counting formulas used by the PSL₂ result also remain Lean obligations.
 
 - [Integer prefix and endpoint tests](somos/SomosDivisibility.lean) give the
   two divisibility tests for the first candidate noninteger at `2k` or
-  `2k + 1). [Mod nine](somos/SomosModNine.lean) proves that every order
+  `2k + 1`. [Mod nine](somos/SomosModNine.lean) proves that every order
   `k ≡ 18 mod 72` has its first noninteger at `2k`.
 - [Odd orders](somos/SomosOdd.lean) give a recurrence with a constant number
   of ring operations per prefix step and reformulate the outstanding odd-order
   claim as integer congruences, including refinements for divisibility by
   three and powers of two.
+- [Power-of-two half-orders](somos/SomosPowerTwo.lean) prove that for every
+  `r ≥ 4` and `k = 2^(r+1) + 1`, the first recurrence numerator is
+  `8 mod 16` for even `r` and `12 mod 16` for odd `r`. The quotient at
+  `2k` divides this numerator by `2^r`, so the first nonintegral term is
+  at `2k`. The proof uses a doubling recurrence for the weighted window.
+  The even exponents settle an infinite subfamily of the registered H2.
+  The independent Astra review shortened the proof by deriving the doubling
+  update directly and using Mathlib's rational denominator criterion.
 
 The remaining orders still require establishing failure at one of the two
 specific indices. [OEIS A101591](https://oeis.org/A101591) ·

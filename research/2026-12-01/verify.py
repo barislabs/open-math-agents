@@ -45,7 +45,7 @@ GROUPS = {
     ),
     "somos": (
         ["s:oeis-a101591"],
-        "SomosDivisibility SomosOdd SomosModNine",
+        "SomosDivisibility SomosOdd SomosModNine SomosPowerTwo",
     ),
     "forests": (
         [f"s:{FORESTS}", f"r:{FORESTS}.R1", f"r:{FORESTS}.R1.H2.R1",
