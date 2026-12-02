@@ -1,0 +1,23 @@
+{
+  "H2AnchorBound.lean": [
+    "H2Check.nonanchor_bound",
+    "H2Check.small_constant",
+    "H2Check.lines_meeting_anchors",
+    "H2Check.generated_shared_bound"
+  ],
+  "FourPointCounts.lean": [
+    "H2Melchior.small_H2",
+    "H2RectangleShell.checked",
+    "H2GalleryCount.weighted_exit_count",
+    "H2ChamberCount.refined_line_bound",
+    "H2ChamberCount.refined_thousand_lines"
+  ],
+  "RealSignedGrid.lean": [
+    "H2PatchRecords.impossible",
+    "H2PatchSparseRecords.impossible"
+  ],
+  "PrimePolygonH2.lean": [
+    "H2PrimeAnchors.finite_bound",
+    "H2PrimeAnchors.sparse"
+  ]
+}
