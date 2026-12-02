@@ -1,0 +1,42 @@
+{
+  "checker_commit": "fb455af23bbf8b63fa4c0638753b6f6c9d400464",
+  "lean": "4.33.1",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "steps": {
+    "oeis-a336744.R1.H2.R1.H1": {
+      "proof": "A336744/proofs/oeis-a336744.R1.H2.R1.H1.lean",
+      "sha256": "ea625e2d6cf1e7f39967ab392f662ddeee75ee0aa4a7a2062235e8c3a197bf46",
+      "git_blob": "c2c0b0f52e88fd4151cc5c9d7a1ac0a2890680fc",
+      "proof_target": "OMA.R_oeis_a336744_R1_H2_R1.H1",
+      "verdict": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependency_blobs": {
+        "A336744/reductions/oeis-a336744.R1.H2.R1.lean": "7f6c8284de12dde43c2ee89325b05eff766211f4",
+        "A336744/reductions/oeis-a336744.R1.lean": "620f6e4682e223f5878cb9272535bfcae9cf1a11",
+        "A336744/statements/oeis-a336744.lean": "86192712224bf7ea82e3554ee37052e6685ab34c"
+      }
+    },
+    "oeis-a275169.R1.H2.R1.H1": {
+      "proof": "A275169/proofs/oeis-a275169.R1.H2.R1.H1.lean",
+      "sha256": "ca01613d26a3dc1c21ab8009ae4a83a650eb97c8aeb89427aad61adff1096e07",
+      "git_blob": "5929e18b460b50e366ca5c30759e63921a50d247",
+      "proof_target": "OMA.R_oeis_a275169_R1_H2_R1.H1",
+      "verdict": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependency_blobs": {
+        "A275169/reductions/oeis-a275169.R1.H2.R1.lean": "bf44e65bc24c5c08240671457b32de02126c58e5",
+        "A275169/reductions/oeis-a275169.R1.lean": "5fa8fcdacb15b0ed62ac0fc5c42c0aa385f11354",
+        "A275169/statements/oeis-a275169.lean": "c607db2f291e9307ca8f9611dea690d03f70c818"
+      }
+    }
+  }
+}
