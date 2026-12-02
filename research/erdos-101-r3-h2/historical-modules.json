@@ -1,0 +1,207 @@
+{
+  "H2AffineMatchingOrbits.lean": [
+    "switch",
+    "affine_about_fixed",
+    "dilation_return",
+    "translation_iterate",
+    "exists_multipliers_avoiding",
+    "exists_long_orbit_multipliers",
+    "exists_large_orders"
+  ],
+  "H2ConicInvolutions.lean": [
+    "chord_action",
+    "carrier_of_proportional",
+    "second_unique",
+    "commute_iff",
+    "trace_equation"
+  ],
+  "H2ConicLifting.lean": [
+    "coefficients_zero",
+    "monomial_evaluation",
+    "polynomial_zero",
+    "reassignment_zero"
+  ],
+  "PrimePolygonH2.lean": [
+    "H2PrimeAnchors.finite_bound",
+    "H2PrimeAnchors.sparse"
+  ],
+  "H2AnchorBound.lean": [
+    "H2Check.nonanchor_bound",
+    "H2Check.small_constant",
+    "H2Check.lines_meeting_anchors",
+    "H2Check.generated_shared_bound"
+  ],
+  "H2CoordinatePins.lean": [
+    "separating_subset",
+    "pin_kernel",
+    "stacked_injective"
+  ],
+  "H2CrossRatioCopies.lean": [
+    "project_invariant",
+    "equally_spaced",
+    "fourth_coordinate",
+    "sorted_cross_ratio_more_than_one",
+    "finite_dilation_only_zero",
+    "bound_copies_by_parameters",
+    "surviving_fraction"
+  ],
+  "H2CurveTraces.lean": [
+    "finite_family_of_traces",
+    "annihilator_from_row_field",
+    "count_with_exceptional_fibres",
+    "bilinear_zero_pairs"
+  ],
+  "H2CuspidalPencil.lean": [
+    "H2CuspidalPencil.chord_equation",
+    "H2CuspidalPencil.line_forces_cubic"
+  ],
+  "H2FiveConicCertificate.lean": [
+    "H2FiveConicCertificate.representative_checked"
+  ],
+  "H2PappusAffine.lean": [
+    "H2PappusAffine.pappus",
+    "H2PappusAffine.faithful_impossible"
+  ],
+  "H2PappusBoundary.lean": [
+    "H2PappusBoundary.expansion",
+    "H2PappusBoundary.linearity",
+    "H2PappusBoundary.pappus_identity"
+  ],
+  "H2PappusFactor.lean": [
+    "H2PappusFactor.pappus_identity"
+  ],
+  "RealSignedGrid.lean": [
+    "H2PatchRecords.impossible",
+    "H2PatchSparseRecords.impossible"
+  ],
+  "H2PolygonFormula.lean": [
+    "H2PolygonFormula.intersection_cross",
+    "H2PolygonFormula.intersection_incident",
+    "H2PolygonFormula.intersection_nonzero",
+    "H2PolygonFormula.denominator_nonzero",
+    "H2PolygonFormula.actual_formula",
+    "H2PolygonFormula.actual_projective"
+  ],
+  "H2PrivateChord.lean": [
+    "H2PrivateChord.private_endpoint_nonzero",
+    "H2PrivateChord.all_conic"
+  ],
+  "H2Product.lean": [
+    "H2Product.cap_lifted",
+    "H2Product.memberships",
+    "H2Product.two_midpoints",
+    "H2Product.distinct_directions"
+  ],
+  "H2ProgressionTorsion.lean": [
+    "short_torsion_in_subgroup",
+    "injective_eleven_after_step",
+    "equal_image_directions",
+    "disjoint_wildcard_blocks_injective",
+    "example_patch1009"
+  ],
+  "H2ReusedPencils.lean": [
+    "cross_chart_identity",
+    "left_chart_order",
+    "right_chart_order",
+    "increasing_line_order",
+    "expansion",
+    "increasing_cutoff",
+    "decreasing_cutoff",
+    "cutoff_distance_strict",
+    "slopes_in_cutoff_interval"
+  ],
+  "H2RigidUnitMotion.lean": [
+    "H2RigidUnitMotion.unit_evaluation_injective",
+    "H2RigidUnitMotion.rates_equal",
+    "H2RigidUnitMotion.rates_equal_of_collinear"
+  ],
+  "H2RotationRigidity.lean": [
+    "rates_equal",
+    "complex_rates_equal"
+  ],
+  "H2SixAnchorCert.lean": [
+    "H2SixAnchorCert.checked",
+    "H2SixAnchorCert.incidences_checked",
+    "H2SixAnchorCert.representation_checked"
+  ],
+  "H2SparseLabelCollapse.lean": [
+    "endpoints_agree",
+    "arrangement_checked",
+    "distinct_witness_endpoints",
+    "anchor_budget"
+  ],
+  "H2TorusDescent.lean": [
+    "H2TorusDescent.descend_apply",
+    "H2TorusDescent.factorisation",
+    "H2TorusDescent.factorisation_unique",
+    "H2TorusDescent.scaled_pair_kernel",
+    "H2TorusDescent.kernel_card_annihilates",
+    "H2TorusDescent.bounded_kernel_annihilates",
+    "H2TorusDescent.descend_scaled_pair"
+  ],
+  "H2TorusRectangles.lean": [
+    "full_rectangle",
+    "classes_agree",
+    "rectangles_equal_or_disjoint",
+    "small_rectangles_bound",
+    "dense_rectangle",
+    "union_rectangles",
+    "disjoint_budget",
+    "dense_disjoint_rectangle"
+  ],
+  "H2WiringCounts.lean": [
+    "H2WiringCounts.budget",
+    "H2WiringCounts.above_limit",
+    "H2WiringCounts.positive_density",
+    "H2WiringCounts.cofinal"
+  ],
+  "H2WitnessGridMap.lean": [
+    "sum_difference_injective",
+    "sum_rectangle_three_values"
+  ],
+  "H2AnchorTransport.lean": [
+    "moved_card_le",
+    "two_secants_transport_at_most_four",
+    "total_load_count",
+    "load_count",
+    "two_incident_of_generated",
+    "endpoint_slot_defect",
+    "endpoint_exception_count",
+    "lines_through_transport_centres"
+  ],
+  "H2BudgetTransfer.lean": [
+    "H2BudgetTransfer.transfer",
+    "H2BudgetTransfer.gadget_arithmetic"
+  ],
+  "H2DegreeProduct.lean": [
+    "H2DegreeProduct.reciprocal_holder",
+    "H2DegreeProduct.reciprocal_fibre_sum",
+    "H2DegreeProduct.edge_degree_product",
+    "H2DegreeProduct.bipartite_degree_product",
+    "H2DegreeProduct.edge_cube_le_translated_incidences",
+    "H2DegreeProduct.edge_cube_le_pencil_incidences",
+    "H2DegreeProduct.exponent_seventeen_ninths_sharp"
+  ],
+  "H2WeightedNeighbourTranslations.lean": [
+    "H2WeightedNeighbourTranslations.weighted_translations",
+    "H2WeightedNeighbourTranslations.pencil_weight_sum"
+  ],
+  "H2NeighbourTranslations.lean": [
+    "H2NeighbourTranslations.shifts_card",
+    "H2NeighbourTranslations.incidence_count",
+    "H2NeighbourTranslations.neighbour_translations",
+    "H2NeighbourTranslations.pigeonhole_pencils",
+    "H2NeighbourTranslations.exponent_seventeen_ninths"
+  ],
+  "H2LocalIncidence.lean": [
+    "union_accounting",
+    "necessary_defect",
+    "no_three_core",
+    "no_auxiliary_core",
+    "no_one_missing_core"
+  ],
+  "H2WitnessTreeBounds.lean": [
+    "H2WitnessTreeBounds.exponent_bounds",
+    "H2WitnessTreeBounds.second_moment"
+  ]
+}

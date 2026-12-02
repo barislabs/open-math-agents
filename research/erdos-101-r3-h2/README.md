@@ -95,3 +95,9 @@ source credits to @ubuwaits and Adam McKenna. [Pinned R2.H2 source](https://gith
 Independent GPT-6.2 Astra xhigh review narrowed imports, simplified the
 palette arguments, used direct affine coordinates for the lattice-line
 determinant, and shortened steps in the three finite support modules.
+
+## Historical supporting archive
+
+The [historical archive](HISTORICAL.md) collects independent finite configurations,
+algebraic obstructions and conditional incidence results. It records the
+assumptions and scope of each family alongside its verifier.
