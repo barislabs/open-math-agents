@@ -49,10 +49,13 @@ def main():
             )
             output = result.stdout + result.stderr
             print(output, end="", flush=True)
-            if result.returncode or "declaration uses 'sorry'" in output:
+            if result.returncode or re.search(r"declaration uses ['`]sorry['`]", output):
                 raise SystemExit(f"Lean rejected {module}.")
             reports = AXIOM_REPORT.findall(output)
-            if [name for name, _ in reports] != expected:
+            if len(reports) != len(expected) or any(
+                name != claimed_name and not name.endswith(f".{claimed_name}")
+                for (name, _), claimed_name in zip(reports, expected)
+            ):
                 raise SystemExit(f"Missing or unexpected axiom reports in {module}.")
             for name, dependencies in reports:
                 used = {item.strip() for item in dependencies.split(",") if item.strip()}

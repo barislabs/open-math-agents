@@ -19,5 +19,67 @@
   "PrimePolygonH2.lean": [
     "H2PrimeAnchors.finite_bound",
     "H2PrimeAnchors.sparse"
+  ],
+  "H2KnownSums.lean": [],
+  "H2FixedRatio.lean": [
+    "H2FixedRatio.sparse_palette"
+  ],
+  "H2DisplacementPalette.lean": [
+    "sparse_lines"
+  ],
+  "H2PairBound.lean": [
+    "H2PairBound.all_lines_bound",
+    "H2PairBound.small_H2"
+  ],
+  "H2LatticeLine.lean": [
+    "H2LatticeLine.primitive_segment",
+    "H2LatticeLine.modular_quartic"
+  ],
+  "H2QuarticDifferences.lean": [
+    "H2QuarticDifferences.fibre_bound",
+    "H2QuarticDifferences.direction_shell_bound"
+  ],
+  "H2QuarticDirectionCount.lean": [
+    "record_card",
+    "quartic_record_card",
+    "cover_card",
+    "direction_covers",
+    "mem_cover"
+  ],
+  "H2QuarticResidues.lean": [
+    "prime_bound",
+    "quartic_progression_dvd",
+    "integer_dispersion_bounds",
+    "dispersion_dvd",
+    "affine_dispersion_zero",
+    "elementary_sums",
+    "slope_eq_e3",
+    "offset_direction",
+    "dispersion_zero",
+    "dispersion_three_squares",
+    "affine_dispersion"
+  ],
+  "H2QuarticLiftCount.lean": [
+    "four_line_bound",
+    "full_size_sparse"
+  ],
+  "H2Translate.lean": [
+    "H2Translate.exists_translate",
+    "H2Translate.retained_lines",
+    "H2Translate.retained_count",
+    "H2Translate.cap_union",
+    "H2Translate.glue"
+  ],
+  "H2TriangleCompletion.lean": [
+    "five_pattern_partner_count",
+    "switch_support_overlap",
+    "cannot_share_five",
+    "fresh_support_cluster_impossible",
+    "mixed_four_support_impossible"
+  ],
+  "H2ExteriorWitnessMatching.lean": [
+    "assign_distinct",
+    "assign_multiple",
+    "carrier_capacity"
   ]
 }

@@ -63,3 +63,35 @@ uses `Fin.lastCases` for the fifth row. The line bound uses a direct
 dimension-one collinearity argument. The polygon proof imports the common
 anchor lemmas and two targeted cyclotomic modules. The verifier checks the
 named theorem axioms against `propext`, `Classical.choice` and `Quot.sound`.
+
+## Further restricted cases and finite lemmas
+
+- [Bounded division-ratio palettes](H2FixedRatio.lean) are sparse uniformly
+  over the choice of finitely many ratios, subject to a fixed size cap and
+  exclusion of the degenerate ratios 0 and 1.
+- [Projective displacement palettes](H2DisplacementPalette.lean) are sparse
+  uniformly over the projective height and an arbitrary set of lifted
+  differences of size at most a fixed constant times `|T|`.
+- [Least-residue quartic drawings](H2QuarticLiftCount.lean) have at most
+  `12 p ⌊√(4p)⌋` four-point lines for any subset of the canonical lift of
+  `y = x⁴` modulo a prime `p ≥ 5`. A full `p`-point drawing satisfies H2's
+  inequality once `p > 576s²`. The argument charges each line to its two
+  extreme points and uses the modular dispersion restriction to count
+  possible directions.
+- [Translation gluing](H2Translate.lean) places a translated copy of a
+  second finite drawing disjointly from the first. When each input has no
+  five collinear points, the union has the same cap and retains the first
+  drawing's exact four-point lines.
+- [Triangle completion](H2TriangleCompletion.lean) proves finite
+  support-set counting and obstruction lemmas. [Exterior-witness matching](H2ExteriorWitnessMatching.lean)
+  derives an injective assignment from a uniform choice count and candidate
+  capacity bound. These lemmas take the required finite incidence data as
+  hypotheses. Geometric realisation and density extraction remain open.
+
+The palette proofs reuse the restricted-sum and homogeneous-sum theorems in
+the historical `H2KnownSums` module with its preserved Apache licence and
+source credits to @ubuwaits and Adam McKenna. [Pinned R2.H2 source](https://github.com/lefttosolve2/open-math-agents/blob/a7d766893a90c960216c3110b0c6ac3bb07fe393/proofs/Erdos101.erdos_101.R2.H2.lean)
+
+Independent GPT-6.2 Astra xhigh review narrowed imports, simplified the
+palette arguments, used direct affine coordinates for the lattice-line
+determinant, and shortened steps in the three finite support modules.
