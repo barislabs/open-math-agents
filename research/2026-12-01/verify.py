@@ -32,7 +32,7 @@ GROUPS = {
     "a336744": (
         ["s:oeis-a336744", "r:oeis-a336744.R1", "local:oeis-a336744.R1.H2.R1"],
         "A336744Composite A336744Prime A336744TwoDigit A336744Extension "
-        "A336744Longer A336744Propagation",
+        "A336744Longer A336744Propagation A336744PrimeWitness A336744ZeroIntercept",
     ),
     "a275169": (
         ["s:oeis-a275169", "r:oeis-a275169.R1", "local:oeis-a275169.R1.H2.R1"],
@@ -192,3 +192,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
