@@ -19,3 +19,4 @@ watchdog restart 2026-12-05T02:16:32Z: no [batch] files commit in 60 min, 5796 o
 watchdog restart again 2026-12-05T02:25:57Z: 02:16Z restart did not resume batches; last [batch] files commit 01:09Z
 watchdog restart again 2026-12-05T02:36:19Z: 02:16Z and 02:26Z restarts did not resume batches; last [batch] files commit 01:09Z
 watchdog restart 2026-12-05T05:28:00Z: no [batch] files commit since 04:23Z, 5985 open [batch] PRs
+watchdog restart 2026-12-05T06:59:07Z: no [batch] files commit since 2026-12-05T05:50:13.000Z, 6044 open [batch] PRs
