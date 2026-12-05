@@ -1,0 +1,8 @@
+import Bandwidth
+
+#print axioms DirectedCyclePacking.packing_le_hitting
+#print axioms DirectedCyclePacking.greedy_packing_hitting
+#print axioms DirectedCyclePacking.rooted_packing_hitting
+#print axioms DirectedCyclePacking.guarded_packing_or_hitting
+#print axioms DirectedCyclePacking.long_cycle_packing_or_hitting
+#print axioms DirectedCyclePacking.long_cycle_packing_or_hitting_of_bandwidth

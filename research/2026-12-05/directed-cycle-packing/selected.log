@@ -1,0 +1,14 @@
+Clean build of the selected research files
+Lean 4.33.1; formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Registered statement blob 7848f637aa47cf2e40439a9a4881fbf28664ea3e
+Build and axiom audit exited successfully.
+The copied upstream statement stub produces the expected sorry warning.
+
+'DirectedCyclePacking.packing_le_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedCyclePacking.greedy_packing_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedCyclePacking.rooted_packing_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedCyclePacking.guarded_packing_or_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedCyclePacking.long_cycle_packing_or_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectedCyclePacking.long_cycle_packing_or_hitting_of_bandwidth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
